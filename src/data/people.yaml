@@ -1,11 +1,10 @@
 - name: Jin-Guo Liu
   hanzi: 刘金国
   role: advisor
+  title: Assistant Professor, Advanced Materials Thrust and Quantum Science and Technology Center, HKUST(Guangzhou)
   avatar: /assets/avatars/jinguoliu.png
   bio: >-
-    Assistant professor at the Hong Kong University of Science and Technology
-    (Guangzhou), Advanced Materials Thrust and the Quantum Science and Technology
-    Center. PhD from Nanjing University (2017); postdoc at the Institute of Physics
+    PhD from Nanjing University (2017); postdoc at the Institute of Physics
     (CAS) and Harvard University. One of the main authors of the quantum simulator
     Yao.jl. Computational physicist and open-source enthusiast: I simulate the
     physical world numerically and try to understand computation from a physics
@@ -30,6 +29,8 @@
     optimization problems and solving them with semidefinite programs.
   links:
     - { label: Homepage, url: "https://exaclior.github.io/" }
+    - { label: GitHub, url: "https://github.com/exAClior" }
+    - { label: NCTSSoS.jl, url: "https://github.com/QuantumSOS/NCTSSoS.jl" }
     - { label: Email, url: "mailto:yzhao053@connect.hkust-gz.edu.cn" }
   tags: [polynomial optimization, semidefinite program]
 - name: Zhong-Yi Ni
@@ -43,7 +44,9 @@
     tensor networks to decode and simulate quantum error-correcting codes.
   links:
     - { label: Email, url: "mailto:zni573@connect.hkust-gz.edu.cn" }
-    - { label: TensorQEC.jl, url: "https://github.com/QuantumBFS/TensorQEC.jl" }
+    - { label: GitHub, url: "https://github.com/nzy1997" }
+    - { label: TensorQEC.jl, url: "https://github.com/nzy1997/TensorQEC.jl" }
+    - { label: RustQEC, url: "https://github.com/nzy1997/rust-qec" }
   tags: [quantum error correction, tensor networks]
 - name: Qing-Yun Qian
   hanzi: 钱青云
@@ -80,6 +83,7 @@
     with machine learning, and structure search via ab initio calculation and
     mathematical optimization.
   links:
+    - { label: Blog, url: "https://br0kensmi1e.github.io/" }
     - { label: Email, url: "mailto:lzheng228@connect.hkust-gz.edu.cn" }
   tags: [materials science, machine learning]
 - name: Han Wang
@@ -129,7 +133,7 @@
     computationally hard problems.
   links:
     - { label: Email, url: "mailto:xli683@connect.hkust-gz.edu.cn" }
-    - { label: ProblemReductions.jl, url: "https://github.com/Happy-Binaries/ProblemReductions.jl" }
+    - { label: ProblemReductions.jl, url: "https://github.com/GiggleLiu/ProblemReductions.jl" }
   tags: [computational complexity]
 - name: Yi-Dai Zhang
   hanzi: 张伊代

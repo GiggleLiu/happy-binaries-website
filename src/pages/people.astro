@@ -3,20 +3,82 @@ import Base from '../layouts/Base.astro';
 import MemberCard from '../components/MemberCard.astro';
 import people from '../data/people.yaml';
 
-const groups: [string, string][] = [
-  ['advisor', 'Advisor'], ['phd', 'PhD Students'],
-  ['ra', 'Research Assistants'], ['alumni', 'Alumni'],
-];
+const all = people as any[];
+const advisor = all.find((p) => p.role === 'advisor');
+const groups: [string, string][] = [['phd', 'PhD students'], ['ra', 'Research assistants']];
+const alumni = all.filter((p) => p.role === 'alumni');
 ---
-<Base title="People">
+<Base title="People" description="Members of It from Computing at HKUST(Guangzhou).">
   <h1>People</h1>
+
+  <section class="pi">
+    <img src={advisor.avatar} alt={advisor.name} width="168" height="168" />
+    <div>
+      <p class="kicker">Principal investigator</p>
+      <h2>{advisor.name} <span class="hanzi">{advisor.hanzi}</span></h2>
+      <p class="title">{advisor.title}</p>
+      <p class="bio">{advisor.bio}</p>
+      <p class="tags">{advisor.tags.map((t: string) => <span class="tag">{t}</span>)}</p>
+      <p class="pills">{advisor.links.map((l: any) => <a class="btn" href={l.url}>{l.label}</a>)}</p>
+    </div>
+  </section>
+
   {groups.map(([role, label]) => {
-    const members = (people as any[]).filter((p) => p.role === role);
+    const members = all.filter((p) => p.role === role);
     return members.length > 0 && (
       <section class="section">
-        <h2>{label}</h2>
-        {members.map((p) => <MemberCard person={p} />)}
+        <h2 class="label">{label} <span class="count">{members.length}</span></h2>
+        <div class="grid">{members.map((p) => <MemberCard person={p} />)}</div>
       </section>
     );
   })}
+
+  {alumni.length > 0 && (
+    <section class="section">
+      <h2 class="label">Alumni</h2>
+      <ul class="alumni">
+        {alumni.map((p) => (
+          <li>
+            <img src={p.avatar} alt="" width="40" height="40" loading="lazy" />
+            <span>{p.name} <span class="hanzi">{p.hanzi}</span>{p.bio && <span class="meta"> · {p.bio}</span>}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="section join">
+    <p>We are recruiting PhD students and research assistants. <a href="/join/">How to join</a>.</p>
+  </section>
 </Base>
+<style>
+  .pi { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 2rem; align-items: start;
+        background: var(--bg-raised); border-radius: 14px; padding: 1.8rem; margin-top: 1rem; }
+  .pi img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; }
+  .kicker { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.09em;
+            text-transform: uppercase; color: var(--mark); margin: 0; }
+  .pi h2 { margin: 0.2rem 0 0.1rem; font-size: 1.7rem; }
+  .hanzi { font-family: var(--font-sans); font-weight: 400; font-size: 0.6em; color: var(--muted); margin-left: 0.3rem; }
+  .title { font-family: var(--font-sans); color: var(--muted); font-size: 0.95rem; margin: 0 0 0.8rem; }
+  .bio { margin: 0 0 0.8rem; }
+  .tags { margin: 0 0 0.9rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; }
+  .pills .btn { background: var(--bg); font-size: 0.86rem; padding: 0.3rem 0.85rem; }
+
+  .label { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.09em;
+           text-transform: uppercase; color: var(--muted); margin: 0 0 0.2rem; }
+  .count { background: var(--bg-raised); border-radius: 999px; padding: 0 0.5rem; margin-left: 0.3rem; letter-spacing: 0; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+
+  .alumni { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; }
+  .alumni li { display: flex; align-items: center; gap: 0.6rem; }
+  .alumni img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; opacity: 0.85; }
+  .alumni .hanzi { font-size: 0.85rem; }
+  .join p { margin: 0; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .pi { grid-template-columns: minmax(0, 1fr); padding: 1.3rem; }
+    .pi img { width: 120px; height: 120px; }
+  }
+</style>

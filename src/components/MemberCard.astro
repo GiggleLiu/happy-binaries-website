@@ -1,25 +1,26 @@
 ---
 interface Props { person: any; }
-const { person } = Astro.props;
+const { person: p } = Astro.props;
 ---
-<div class="card member" class:list={{ alumni: person.role === 'alumni' }}>
-  <img src={person.avatar} alt={person.name} width="110" height="110" loading="lazy" />
-  <div>
-    <h3>{person.name} <span class="meta">({person.hanzi})</span></h3>
-    {person.bio && <p>{person.bio}</p>}
-    {person.links && (
-      <p class="meta">{person.links.map((l: any, i: number) =>
-        <>{i > 0 && ' · '}<a href={l.url}>{l.label}</a></>)}</p>
+<article class="member">
+  <img src={p.avatar} alt={p.name} width="96" height="96" loading="lazy" decoding="async" />
+  <div class="body">
+    <h3>{p.name} <span class="hanzi">{p.hanzi}</span></h3>
+    {p.bio && <p class="bio">{p.bio}</p>}
+    {p.tags && <p class="tags">{p.tags.map((t: string) => <span class="tag">{t}</span>)}</p>}
+    {p.links && (
+      <p class="links">{p.links.map((l: any) => <a href={l.url}>{l.label}</a>)}</p>
     )}
-    {person.tags && <span>{person.tags.map((t: string) => <span class="tag">{t}</span>)}</span>}
   </div>
-</div>
+</article>
 <style>
-  .member { display: flex; gap: 1.3rem; }
-  .member img { border-radius: 6px; border: 1px solid var(--border);
-                object-fit: cover; flex-shrink: 0; }
-  .member h3 { margin: 0 0 0.4rem; }
-  .member p { margin: 0 0 0.5rem; font-size: 0.95rem; }
-  .alumni { opacity: 0.75; }
-  @media (max-width: 540px) { .member { flex-direction: column; } }
+  .member { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.1rem; padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border); }
+  img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--bg-raised); }
+  h3 { margin: 0.1rem 0 0.35rem; font-size: 1.15rem; }
+  .hanzi { font-family: var(--font-sans); font-weight: 400; font-size: 0.9rem; color: var(--muted); margin-left: 0.25rem; }
+  .bio { margin: 0 0 0.5rem; font-size: 0.97rem; line-height: 1.55; }
+  .tags { margin: 0 0 0.4rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0; font-family: var(--font-sans); font-size: 0.86rem; }
+  .links a { text-decoration: none !important; }
 </style>
