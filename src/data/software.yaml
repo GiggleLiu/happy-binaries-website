@@ -53,6 +53,14 @@
     - name: agentic-tests
       repo: https://github.com/GiggleLiu/agentic-tests
       blurb: Test skills and project features with simulated users.
+    - name: easy-ssh
+      repo: https://github.com/exAClior/easy-ssh
+      blurb: Develop locally with an AI agent and run the code on remote servers over SSH.
+      by: Yu-Sheng Zhao
+    - name: easy-nctssos
+      repo: https://github.com/exAClior/easy-nctssos
+      blurb: An agent skill for NCTSSoS.jl that turns a physics problem into a polynomial-optimization script.
+      by: Yu-Sheng Zhao
 - group: Teaching
   items:
     - name: Scientific Computing for Physicists
@@ -61,3 +69,20 @@
     - name: tutorial-tensornetwork
       repo: https://github.com/GiggleLiu/tutorial-tensornetwork
       blurb: Simulating quantum circuits and quantum error correction with tensor networks.
+- group: Typst packages
+  items:
+    - name: chalks
+      repo: https://github.com/GiggleLiu/chalks
+      blurb: Hand-drawn pencil and chalk figures for Typst.
+    - name: sci-brain-slides
+      repo: https://github.com/GiggleLiu/sci-brain-slides
+      blurb: Scientific presentation templates for Typst, with five themes and reusable layouts.
+    - name: pixel-family
+      repo: https://github.com/GiggleLiu/pixel-family
+      blurb: Pixel-art characters for Typst, used inline like text.
+    - name: ptable-amat
+      repo: https://github.com/GiggleLiu/ptable-amat
+      blurb: Periodic tables of the elements, rendered in Typst.
+    - name: fast-layout
+      repo: https://github.com/GiggleLiu/fast-layout
+      blurb: Fast graph layouts for Typst live previews, powered by Rust and WebAssembly.
