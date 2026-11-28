@@ -21,7 +21,6 @@ const active = (it: any) => (it.match ? it.match(pathname) : pathname.startsWith
         {items.map((it) => (
           <li><a href={it.href} aria-current={active(it) ? 'page' : undefined}>{it.label}</a></li>
         ))}
-        <li><a href="https://scholar.google.com/citations?user=4edw228AAAAJ">Publications ↗</a></li>
       </ul>
     </nav>
   </div>

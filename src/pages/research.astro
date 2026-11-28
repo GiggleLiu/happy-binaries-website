@@ -2,58 +2,61 @@
 import Base from '../layouts/Base.astro';
 import software from '../data/software.yaml';
 import talks from '../data/talks.yaml';
+import pubs from '../data/publications.yaml';
 
-const topics = [
-  {
-    title: 'Tensor networks',
-    body: 'Contraction-order optimization and generic tensor networks — a unified framework we use to compute solution-space properties of combinatorial optimization problems and to run probabilistic inference on graphical models.',
-  },
-  {
-    title: 'Quantum computation & error correction',
-    body: 'Quantum algorithm design and simulation (Yao.jl), tensor-network decoders for quantum error-correcting codes, universal quantum computing with a single arbitrary gate, and algorithms for neutral-atom (Rydberg) hardware.',
-  },
-  {
-    title: 'Computational complexity',
-    body: 'The nature of computation from a physics perspective: problem reductions, automated discovery of branching rules with optimal complexity, and embedding hard problems into physical devices.',
-  },
-  {
-    title: 'AI-native scientific computing',
-    body: 'Automatic differentiation through numerical methods, and human-AI collaboration workflows for building research software — test-driven vibe coding, agent infrastructure, sustainable automation.',
-  },
-];
+const bold = (a: string) => a.replace('Jin-Guo Liu', '<strong>Jin-Guo Liu</strong>');
 ---
 <Base title="Research">
   <h1>Research</h1>
-  <p>
-    We sit at the intersection of computation and physics: using numerical
-    methods to simulate the physical world, and using physics to understand the
-    nature of computation. Our full publication list lives on
-    <a href="https://scholar.google.com/citations?user=4edw228AAAAJ">Google Scholar ↗</a>.
+  <p class="lead">
+    We use computation to understand physical systems, and physics to understand what computation can do.
+    Papers are grouped by topic, newest first. The complete list is on
+    <a href="https://scholar.google.com/citations?user=4edw228AAAAJ">Google Scholar</a>.
   </p>
 
-  {topics.map((t) => (
-    <section class="section">
-      <h2>{t.title}</h2>
-      <p>{t.body}</p>
+  <nav class="toc meta" aria-label="Topics">
+    {(pubs as any[]).map((t, i) => <a href={`#topic-${i}`}>{t.topic}</a>)}
+    <a href="#software">Software</a>
+    <a href="#talks">Talks</a>
+  </nav>
+
+  {(pubs as any[]).map((t, i) => (
+    <section class="section" id={`topic-${i}`}>
+      <h2>{t.topic}</h2>
+      <p class="blurb">{t.blurb}</p>
+      <ol class="papers">
+        {t.papers.map((p: any) => (
+          <li>
+            <a class="title" href={p.url}>{p.title}</a>
+            <span class="authors" set:html={bold(p.authors)} />
+            <span class="venue meta">{p.venue.startsWith('arXiv') ? `${p.venue} (${p.year})` : p.venue}</span>
+          </li>
+        ))}
+      </ol>
     </section>
   ))}
 
-  <section class="section">
+  <section class="section" id="software">
     <h2>Open-source software</h2>
-    <p>Research here ships as open-source Julia packages. Group organizations:
+    <p class="blurb">Research here ships as open-source code. Group organizations:
       <a href="https://github.com/CodingThrust">CodingThrust</a>,
       <a href="https://github.com/QuantumBFS">QuantumBFS</a>,
-      <a href="https://github.com/Happy-Binaries">Happy-Binaries</a>.</p>
-    {(software as any[]).map((s) => (
-      <div class="card">
-        <strong><a href={s.repo}>{s.name}</a></strong>
-        <span class="tag">{s.role}</span>
-        <p style="margin: 0.3rem 0 0;">{s.blurb}</p>
-      </div>
-    ))}
+      <a href="https://github.com/TensorBFS">TensorBFS</a>.</p>
+    <div class="sw">
+      {(software as any[]).map((g) => (
+        <div class="swgroup">
+          <h3>{g.group}</h3>
+          <ul>
+            {g.items.map((s: any) => (
+              <li><a class="swname" href={s.repo}>{s.name}</a>{s.by && <span class="meta"> · {s.by}</span>}<br /><span class="swblurb">{s.blurb}</span></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="talks">
     <h2>Selected talks</h2>
     <details>
       <summary class="meta">{(talks as any[]).length} talks since 2023 — expand</summary>
@@ -71,3 +74,23 @@ const topics = [
     </details>
   </section>
 </Base>
+<style>
+  .lead { max-width: var(--measure); }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 1.2rem 0 0; }
+  .blurb { max-width: var(--measure); color: var(--muted); }
+  .papers { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 52rem; }
+  .papers li { display: flex; flex-direction: column; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+  .papers li:last-child { border-bottom: 0; }
+  .papers a.title { color: var(--text); font-weight: 600; line-height: 1.4; text-decoration: none; }
+  .papers a.title:hover { color: var(--accent); }
+  .authors { font-size: 0.95rem; }
+  .venue { font-style: italic; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 0.5rem 2.5rem; margin-top: 1rem; }
+  .swgroup h3 { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+                text-transform: uppercase; color: var(--muted); margin: 1rem 0 0.4rem; }
+  .swgroup ul { list-style: none; padding: 0; margin: 0; }
+  .swgroup li { padding: 0.35rem 0; }
+  .swgroup a.swname { color: var(--text); font-weight: 600; text-decoration: none; }
+  .swgroup a.swname:hover { color: var(--accent); }
+  .swblurb { font-size: 0.95rem; color: var(--muted); }
+</style>

@@ -3,16 +3,22 @@
   role: advisor
   avatar: /assets/avatars/jinguoliu.png
   bio: >-
-    Assistant professor at HKUST(Guangzhou), Advanced Materials Thrust and the
-    Quantum Science and Technology Center. PhD from Nanjing University (2017);
-    postdoc at IOP CAS and Harvard University. Main author of the quantum
-    simulator Yao.jl. Interested in simulating the physical world numerically
-    and understanding computation from a physics perspective.
+    Assistant professor at the Hong Kong University of Science and Technology
+    (Guangzhou), Advanced Materials Thrust and the Quantum Science and Technology
+    Center. PhD from Nanjing University (2017); postdoc at the Institute of Physics
+    (CAS) and Harvard University. One of the main authors of the quantum simulator
+    Yao.jl. Computational physicist and open-source enthusiast: I simulate the
+    physical world numerically and try to understand computation from a physics
+    perspective.
   links:
-    - { label: About page, url: /about/ }
+    - { label: CV, url: "https://github.com/GiggleLiu/CV/raw/master/cv.pdf" }
     - { label: Google Scholar, url: "https://scholar.google.com/citations?user=4edw228AAAAJ" }
     - { label: GitHub, url: "https://github.com/GiggleLiu" }
-  tags: [quantum information, tensor networks, Julia]
+    - { label: X, url: "https://twitter.com/GiggleLiu" }
+    - { label: Zhihu, url: "https://www.zhihu.com/people/leo-31-42" }
+    - { label: HKUST(GZ) profile, url: "https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=2498" }
+    - { label: Email, url: "mailto:jinguoliu@hkust-gz.edu.cn" }
+  tags: [quantum information, computational complexity, tensor networks, Julia programming, quantum simulation, quantum error correction]
 - name: Yu-Sheng Zhao
   hanzi: 赵昱圣
   role: phd

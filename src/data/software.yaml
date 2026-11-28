@@ -1,24 +1,63 @@
-- name: Yao.jl
-  repo: https://github.com/QuantumBFS/Yao.jl
-  blurb: Extensible, efficient quantum algorithm design framework — one of the fastest quantum circuit simulators.
-  role: co-author
-- name: OMEinsum.jl
-  repo: https://github.com/under-Peter/OMEinsum.jl
-  blurb: Einstein-summation engine with hyper-optimized contraction-order search, the backbone of our tensor-network stack.
-  role: maintainer
-- name: GenericTensorNetworks.jl
-  repo: https://github.com/QuEraComputing/GenericTensorNetworks.jl
-  blurb: Solution-space properties of combinatorial optimization problems via generic tensor networks.
-  role: author
-- name: TensorQEC.jl
-  repo: https://github.com/QuantumBFS/TensorQEC.jl
-  blurb: Tensor-network decoding and simulation of quantum error-correcting codes.
-  role: group project
-- name: ProblemReductions.jl
-  repo: https://github.com/Happy-Binaries/ProblemReductions.jl
-  blurb: Reductions between computationally hard problems (spin glass, SAT, ...).
-  role: group project
-- name: TensorInference.jl
-  repo: https://github.com/TensorBFS/TensorInference.jl
-  blurb: Probabilistic inference on graphical models with tensor networks and differentiable programming.
-  role: author
+# Open-source software shown on /research, grouped. Star counts change; descriptions do not mention them.
+- group: Quantum computing and error correction
+  items:
+    - name: Yao.jl
+      repo: https://github.com/QuantumBFS/Yao.jl
+      blurb: Extensible, efficient framework for quantum algorithm design, one of the fastest quantum circuit simulators.
+    - name: RustQEC (rstim)
+      repo: https://github.com/nzy1997/rust-qec
+      blurb: Rust workspace for quantum error correction, built around rstim, a Stim-like circuit simulator and CLI, with code construction, decoders and documented benchmarks.
+      by: Zhong-Yi Ni
+    - name: TensorQEC.jl
+      repo: https://github.com/nzy1997/TensorQEC.jl
+      blurb: Tensor networks for decoding and simulating quantum error-correcting codes.
+      by: Zhong-Yi Ni
+- group: Tensor networks
+  items:
+    - name: OMEinsum.jl
+      repo: https://github.com/under-Peter/OMEinsum.jl
+      blurb: Einstein-summation engine, the backbone of our tensor-network stack.
+    - name: OMEinsumContractionOrders.jl / omeco
+      repo: https://github.com/TensorBFS/OMEinsumContractionOrders.jl
+      blurb: Contraction-order optimizers for tensor networks, in Julia and in Rust (omeco).
+    - name: GenericTensorNetworks.jl
+      repo: https://github.com/QuEraComputing/GenericTensorNetworks.jl
+      blurb: Solution-space properties of combinatorial optimization problems via generic tensor networks.
+    - name: TensorInference.jl
+      repo: https://github.com/TensorBFS/TensorInference.jl
+      blurb: Exact probabilistic inference on graphical models by tensor-network contraction.
+    - name: TropicalGEMM.jl / tropical-gemm
+      repo: https://github.com/TensorBFS/TropicalGEMM.jl
+      blurb: Fast tropical matrix multiplication on CPU and GPU, for ground states and optimization.
+- group: Hard problems
+  items:
+    - name: problem-reductions
+      repo: https://github.com/CodingThrust/problem-reductions
+      blurb: Command-line tool and library for computationally hard problems and the reductions between them.
+- group: Differentiable and reversible programming
+  items:
+    - name: NiLang.jl
+      repo: https://github.com/GiggleLiu/NiLang.jl
+      blurb: A reversible embedded language whose programs can be differentiated by running them backwards.
+    - name: BackwardsLinalg.jl
+      repo: https://github.com/GiggleLiu/BackwardsLinalg.jl
+      blurb: Automatic differentiation rules for linear-algebra routines.
+- group: AI-native research tools
+  items:
+    - name: sci-brain
+      repo: https://github.com/QuantumBFS/sci-brain
+      blurb: Agent skills for brainstorming, surveying and writing like a senior research scientist.
+    - name: cryochamber
+      repo: https://github.com/GiggleLiu/cryochamber
+      blurb: Hibernation and scheduling for AI agents that work on long-running tasks.
+    - name: agentic-tests
+      repo: https://github.com/GiggleLiu/agentic-tests
+      blurb: Test skills and project features with simulated users.
+- group: Teaching
+  items:
+    - name: Scientific Computing for Physicists
+      repo: https://github.com/GiggleLiu/SCFP
+      blurb: Our book on modern scientific computing, with runnable demos in ScientificComputingDemos.
+    - name: tutorial-tensornetwork
+      repo: https://github.com/GiggleLiu/tutorial-tensornetwork
+      blurb: Simulating quantum circuits and quantum error correction with tensor networks.
