@@ -1,5 +1,5 @@
 """Figures for the scientific-computing exam, computed from the course models.
-  python3 exam/fig/make_scicomp_figures.py
+  python3 exams/fig/make_scicomp_figures.py
 """
 import pathlib
 import matplotlib
@@ -52,7 +52,7 @@ def md_energy():
     fig, axs = plt.subplots(1, 2, figsize=(4.8, 1.8))
     axs[0].plot(t, out["euler"], "k-", lw=0.8); axs[0].set_title("A", fontsize=9, loc="left")
     axs[1].plot(t, out["verlet"] * 1e4, "k-", lw=0.8); axs[1].set_title("B", fontsize=9, loc="left")
-    axs[0].set_ylabel(r"$(E - E_0)/|E_0|$"); axs[1].set_ylabel(r"$(E - E_0)/|E_0|$ $(\times 10^{-4})$")
+    axs[0].set_ylabel(r"$(E - E_0)/|E_0|$"); axs[1].set_ylabel(r"$10^4\,(E - E_0)/|E_0|$")
     axs[1].set_ylim(-4.2, 2.2); axs[1].set_yticks([-4, -2, 0, 2])
     for ax in axs:
         ax.set_xlabel(r"time $t$"); ax.set_xlim(0, 5)
@@ -82,7 +82,7 @@ def ising_snapshots():
     fig, axs = plt.subplots(1, 3, figsize=(4.8, 1.75))
     for ax, (T, lab) in zip(axs, order):
         ax.imshow(imgs[T], cmap="gray", interpolation="nearest")
-        ax.set_xticks([]); ax.set_yticks([]); ax.text(0.04, 0.96, lab, transform=ax.transAxes, va="top", fontsize=9, color="r" if False else "k", bbox=dict(fc="w", ec="none", pad=1))
+        ax.set_xticks([]); ax.set_yticks([]); ax.text(0.04, 0.96, lab, transform=ax.transAxes, va="top", fontsize=9, color="k", bbox=dict(fc="w", ec="none", pad=1))
     save(fig, "ising_snapshots", png=True)
 
 

@@ -28,7 +28,7 @@
     Answer all questions. This is a closed-book test; data and formulas are on the last page.
     Parts I and II need no justification.
     In Part III, show your reasoning: most of the credit is for the physics. Use extra sheets if needed.
-    Set $hbar = k_B = 1$ and the lattice constant to 1 unless stated otherwise.
+    Set $hbar = k_B = 1$ and the lattice constant to 1, and use Gaussian units ($4 pi epsilon_0 = 1$), unless stated otherwise.
   ],
 )
 
@@ -38,7 +38,7 @@ Mark each statement True (T) or False (F). Each question is worth 2 points.
 #enum(
   [#tffill() For a single electron, such as the hydrogen atom, the local density approximation (LDA) to the exchange--correlation energy exactly cancels the Hartree energy.
     #solution("1")],
-  [#tffill() In the half-filled Hubbard model with $U >> t$, the effective exchange between neighbouring spins is ferromagnetic.
+  [#tffill() For the Hubbard model on two sites with two electrons and $U >> t$, the spin singlet lies below the triplet by $2t^2 slash U$.
     #solution("2")],
   [#tffill() A strictly two-dimensional Heisenberg antiferromagnet with isotropic, short-range exchange has no Néel order at any $T > 0$.
     #solution("3")],
@@ -46,7 +46,7 @@ Mark each statement True (T) or False (F). Each question is worth 2 points.
     #solution("4")],
   [#tffill() In a Fermi liquid, the quasiparticle weight $Z$ can exceed 1.
     #solution("5")],
-  [#tffill() Determinant quantum Monte Carlo (DQMC) of the Hubbard model at half filling has no sign problem on a bipartite lattice with nearest-neighbour hopping only.
+  [#tffill() Determinant quantum Monte Carlo (DQMC) of the repulsive Hubbard model at half filling, with the standard spin-channel Hubbard--Stratonovich decoupling, has no sign problem on a bipartite lattice with nearest-neighbour hopping only.
     #solution("6")],
 )
 
@@ -54,7 +54,7 @@ Mark each statement True (T) or False (F). Each question is worth 2 points.
 Each question is worth 3 points.
 
 #enum(start: 7,
-  [In the LDA, the exchange energy per electron of the uniform electron gas scales with the density as $epsilon_x prop -n^p$, with $p =$ #underscore(50pt).
+  [For the three-dimensional uniform electron gas, on which the LDA is built, the exchange energy per electron scales with the density as $epsilon_x prop -n^p$, with $p =$ #underscore(50pt).
     #solution("7")],
   [Define the exchange--correlation hole as $n_"xc" (bold(r), bold(r)') = n_2(bold(r), bold(r)') slash n(bold(r)) - n(bold(r)')$, where $n_2$ is the pair density. Then $integral n_"xc" (bold(r), bold(r)') d^3 r' =$ #underscore(50pt).
     #solution("8")],
@@ -64,7 +64,7 @@ Each question is worth 3 points.
     #solution("10")],
   [At hole doping $p$ (electron density $1 - p$ per site), Luttinger's theorem says the hole-like Fermi surface of a paramagnetic single-band metal around $(pi, pi)$ encloses a fraction #underscore(60pt) of the Brillouin zone.
     #solution("11")],
-  [In a three-dimensional Fermi liquid, the quasiparticle scattering rate at the Fermi level grows with temperature as #underscore(60pt).
+  [In a three-dimensional Fermi liquid, the quasiparticle scattering rate at the Fermi level grows with temperature as $T^alpha$, with $alpha =$ #underscore(40pt).
     #solution("12")],
 )
 
@@ -74,8 +74,8 @@ Each question is worth 3 points.
 #problem(13, 14)[*Density functional theory (DFT).* Kohn--Sham (KS) DFT is the usual starting point for a real material. Take La#sub[2]CuO#sub[4] as the example. It contains CuO#sub[2] planes with one hole per Cu ($3d^9$) in the $d_(x^2-y^2)$ orbital, hybridised with O $2p_sigma$. It is an antiferromagnetic insulator with $T_N = 325 "K"$ and an optical gap of about $2 "eV"$.]
 
 #enum(numbering: "(a)",
-  [(4 pts) Write the KS equations and the effective potential, and say which part the local density approximation (LDA) approximates. What does exact DFT guarantee, and what does it not guarantee about the KS eigenvalues? Why do LDA bands nevertheless agree well with photoemission for simple metals such as Na?],
-  [(5 pts) In a plane-wave code the number of basis functions is $N_"pw" prop Omega E_"cut"^(3 slash 2)$, where $Omega$ is the unit-cell volume and $E_"cut"$ the kinetic-energy cutoff. Why do O $2p$ and Cu $3d$ states need a high cutoff, and what do pseudopotentials do? By what factor does $N_"pw"$ grow if $E_"cut"$ is doubled? Why does a metal need a denser $bold(k)$-point mesh than an insulator, and what does "smearing" the occupations trade?],
+  [(4 pts) Write the KS equations and the effective potential, and say which part the local density approximation (LDA) approximates. What does exact DFT guarantee, and what does it not guarantee about the KS eigenvalues? Why do LDA bands nevertheless agree well with photoemission for high-density simple metals such as Al?],
+  [(5 pts) A plane-wave code keeps all plane waves with kinetic energy below a cutoff $E_"cut"$. Show that the number of basis functions is $N_"pw" prop Omega E_"cut"^(3 slash 2)$, where $Omega$ is the unit-cell volume. Why do O $2p$ and Cu $3d$ states need a high cutoff, and what do pseudopotentials do? Why does a metal need a denser $bold(k)$-point mesh than an insulator? Smearing the occupations speeds up convergence; what does it cost?],
   [(5 pts) Explain why spin-unpolarised LDA predicts La#sub[2]CuO#sub[4] to be a metal. DFT+U adds a Hubbard-like energy $E_U = (U slash 2) sum_(m sigma) n_(m sigma)(1 - n_(m sigma))$ for the occupations $n_(m sigma)$ of the Cu $d$ orbitals $m$ with spin $sigma$. Show that the orbital potential is $V_(m sigma) = U(1 slash 2 - n_(m sigma))$ and find the splitting between a filled and an empty orbital. Why does DFT+U open a gap only if spin-symmetry-breaking (magnetic) order, such as antiferromagnetism, is allowed? What does this tell you about the method?],
 )
 
@@ -87,7 +87,7 @@ Each question is worth 3 points.
 
 #enum(numbering: "(a)",
   [(3 pts) In the Zaanen--Sawatzky--Allen classification, is La#sub[2]CuO#sub[4] a Mott--Hubbard or a charge-transfer insulator? On which orbitals do doped holes go? Explain briefly why a one-band Hubbard model can still describe the low-energy physics (Zhang--Rice singlet), and which energy plays the role of $U$.],
-  [(5 pts) In the Hartree decoupling, take $⟨n_(i sigma)⟩ = 1 slash 2 + sigma e^(i bold(Q) dot bold(r)_i) m slash 2$ (Néel order with staggered moment $m$). Show that the mean field couples $bold(k)$ to $bold(k) + bold(Q)$ with amplitude $Delta = U m slash 2$. Use $epsilon_(bold(k) + bold(Q)) = -epsilon_bold(k)$ to find the quasiparticle bands $E_bold(k)$ and the gap.],
+  [(5 pts) In the Hartree decoupling, take $⟨n_(i sigma)⟩ = 1 slash 2 + sigma e^(i bold(Q) dot bold(r)_i) m slash 2$ (Néel order with staggered moment $m$). Show that the mean field couples $bold(k)$ to $bold(k) + bold(Q)$ with amplitude $Delta = U m slash 2$. Use $epsilon_(bold(k) + bold(Q)) = -epsilon_bold(k)$ to find the quasiparticle bands $plus.minus E_bold(k)$ (with $E_bold(k) >= 0$) and the gap.],
   [(6 pts) Self-consistency reads $1 slash U = (1 slash N) sum_bold(k) tanh(E_bold(k) slash 2T) slash 2E_bold(k)$, with the sum over the full Brillouin zone. (i) For $t -> 0$, show $m = tanh(U m slash 4T)$; find the gap at $T = 0$ and the mean-field Néel temperature. (ii) At $T = 0$ and small $U$, show that a solution exists for every $U > 0$. Near $epsilon = 0$ the square-lattice density of states per spin has a van Hove singularity, $rho(epsilon) approx ln(16t slash |epsilon|) slash (2pi^2 t)$; use it to find how $Delta$ depends on $U$. (iii) For $t = 0.35 "eV"$, $U = 3.8 "eV"$, estimate the Hartree--Fock $T_N$ from (i). Compare it with $J = 4t^2 slash U$ and with the measured $325 "K"$. Which physical distinction does Hartree--Fock miss?],
 )
 
@@ -102,8 +102,8 @@ Each question is worth 3 points.
 )
 
 #enum(numbering: "(a)",
-  [(4 pts) Take an attraction $-V$ for states within $omega_D$ of $E_F$, and a constant density of states per spin $rho$. Show that at $T = 0$ the full gap equation gives $Delta_0 approx 2 omega_D e^(-1 slash rho V)$ in weak coupling ($rho V << 1$). Why can no finite order of perturbation theory in $V$ produce this result? What does it predict for the isotope effect?],
-  [(5 pts) Near the antiferromagnet, spin fluctuations give a repulsive interaction $V_(bold(k) bold(k)') > 0$ peaked at $bold(k) - bold(k)' approx bold(Q) = (pi, pi)$. Show that a constant gap has no solution, while a gap with $Delta_(bold(k) + bold(Q)) = -Delta_bold(k)$ can have one. Check that $Delta_bold(k) prop cos k_x - cos k_y$ has this property. On the square-lattice cuprate Fermi surface near half filling, where is this gap largest, and where does it vanish? The image below shows the angle-resolved photoemission (ARPES) intensity at $E_F$ in the superconducting state; explain its pattern.],
+  [(4 pts) Take an attraction $V_(bold(k) bold(k)') = -V$ ($V > 0$) for states within $omega_D$ of $E_F$, and a constant density of states per spin $rho$. Show that at $T = 0$ the full gap equation gives $Delta_0 approx 2 omega_D e^(-1 slash rho V)$ in weak coupling ($rho V << 1$). Why can no finite order of perturbation theory in $V$ produce this result? What does it predict for the isotope effect?],
+  [(5 pts) Near the antiferromagnet, spin fluctuations give a repulsive interaction $V_(bold(k) bold(k)') > 0$ peaked at $bold(k) - bold(k)' approx bold(Q) = (pi, pi)$. Show that a constant gap has no solution, while a gap with $Delta_(bold(k) + bold(Q)) = -Delta_bold(k)$ can have one. Check that $Delta_bold(k) prop cos k_x - cos k_y$ has this property. On the square-lattice cuprate Fermi surface near half filling, where is this gap largest, and where does it vanish? The image below shows the angle-resolved photoemission (ARPES) intensity at $E_F$ in the superconducting state, at low temperature; darker means higher intensity. Explain its pattern.],
   [(5 pts) An underdoped sample has a maximum gap $Delta_0 = 40 "meV"$ but a 2D phase stiffness (the energy cost of twisting the superconducting phase) of only $rho_s (0) = 5 "meV"$ per layer. Estimate the mean-field $T_c$ using $2 Delta_0 slash T_c = 4.28$ (d wave). Estimate an upper bound from the Berezinskii--Kosterlitz--Thouless (BKT) condition $T_"BKT" = (pi slash 2) rho_s (T_"BKT")$. Which sets $T_c$? Interpret the range between the two, and relate it to $T_c prop rho_s (0)$ in underdoped cuprates (Uemura). Where is this range on the phase diagram?],
 )
 
@@ -116,8 +116,8 @@ Each question is worth 3 points.
 #problem(16, 14)[*Dynamical mean-field theory (DMFT).* DMFT maps the Hubbard model onto a single impurity site coupled to a self-consistent bath of non-interacting electrons. The self-energy is taken to be local, $Sigma(bold(k), i omega_n) -> Sigma(i omega_n)$.]
 
 #enum(numbering: "(a)",
-  [(4 pts) Write the DMFT self-consistency loop: how the local Green's function is obtained from $Sigma$, how the Weiss field $cal(G)_0$ (the impurity's Green's function without its own interaction, which encodes the bath) is defined, what the impurity solver computes, and how $Sigma$ is updated. Which step is expensive? In which limit is DMFT exact, and how must $t$ scale in that limit?],
-  [(4 pts) Consider the paramagnetic, half-filled Hubbard model at $T = 0$. Near $omega = 0$ the converged self-energy has $"Re" Sigma(omega) approx U slash 2 - 1.5 omega$. Find the quasiparticle weight $Z$ and $m^* slash m$. The figure shows the local spectral function $A(omega)$ at three values of $U$, in random order. Order them by $U$ and identify the quasiparticle peak and the Hubbard bands. Why is $A(0)$ the same in panels 1 and 3? Where does the weight go as $U$ grows?],
+  [(4 pts) Write the DMFT self-consistency loop: how the local Green's function is obtained from $Sigma$, how the Weiss field $cal(G)_0$ (the impurity's Green's function without its own interaction, which encodes the bath) is defined, what the impurity solver computes, and how $Sigma$ is updated. Which step is expensive? In which limit is DMFT exact, and how must $t$ scale in that limit? What exactly stays finite?],
+  [(4 pts) Consider the paramagnetic Hubbard model on a Bethe lattice of half-bandwidth $D$ at $T = 0$. Here the interaction is written as $U sum_i n_(i arrow.t) n_(i arrow.b)$, without the shifts of Problem 14, so half filling means $mu = U slash 2$. Near $omega = 0$ the converged self-energy has $"Re" Sigma(omega) approx U slash 2 - 1.5 omega$. Find the quasiparticle weight $Z$ and $m^* slash m$. The figure shows the local spectral function $A(omega)$ versus $omega slash D$ at three values of $U$, in random order. Order them by $U$ and identify the quasiparticle peak and the Hubbard bands. Why is $A(0)$ the same in panels 1 and 3? Where does the weight go as $U$ grows?],
   [(3 pts) Quantum Monte Carlo (QMC) impurity solvers give $G(i omega_n)$ on the imaginary (Matsubara) axis. Real-frequency spectra require inverting $G(i omega_n) = integral d omega A(omega) slash (i omega_n - omega)$. Why is this ill-posed? Name one standard remedy and its main weakness.],
   [(3 pts) Why can single-site DMFT describe the Mott insulator but not d-wave superconductivity, or a pseudogap that opens only near $(pi, 0)$? What is the smallest cluster that can hold a d-wave order parameter, and what is the price of larger clusters?],
 )
@@ -131,10 +131,10 @@ Each question is worth 3 points.
 #problem(17, 14)[*Numerical methods for correlated electrons.* Is the ground state of the Hubbard model at hole doping $p = 1 slash 8$, $U = 8t$ striped (charge and spin density modulated along one direction) or a uniform d-wave superconductor? The competing states differ in energy by only $0.001$--$0.01 t$ per site.]
 
 #enum(numbering: "(a)",
-  [(4 pts) Exact diagonalisation (ED) stores the full many-body state vector. Each Hubbard site has 4 states. Find the dimension of the half-filled, $S^z = 0$ sector for $N = 16$ and $N = 20$ sites, and the memory of one vector in double precision. Compare with the spin-1/2 Heisenberg model on the same clusters. Why can ED not decide the stripe question?],
-  [(4 pts) In determinant quantum Monte Carlo (DQMC), the cost per sweep is $prop beta N^3$ and the average sign is $⟨s⟩ tilde e^(-beta N Delta f)$, with $Delta f > 0$. How many samples are needed for a fixed statistical error? A run on $N$ sites has $⟨s⟩ = 0.1$; by what factor does the total cost grow if $N$ is doubled at the same $beta$? Why is this qualitatively worse than the $N^3$ factor?],
-  [(4 pts) A matrix-product state (MPS) with bond dimension $chi$ can carry entanglement entropy $S lt.tilde ln chi$ across a cut. The density-matrix renormalisation group (DMRG) optimises an MPS at cost $prop chi^3$. Explain why the cost grows exponentially with the width $W$ of a cylinder. DMRG energies per site on a width-6 cylinder are $-0.7600 t$ at truncation error $2 times 10^(-5)$ and $-0.7630 t$ at $10^(-5)$ (the truncation error is the discarded weight of the reduced density matrix). Extrapolate linearly to zero truncation error, and compare the size of the extrapolation with the energy differences above. Why can the finite width bias the stripe question?],
-  [(2 pts) Why is agreement among ED, DQMC and DMRG, which have different biases, stronger evidence than higher precision from one method?],
+  [(4 pts) Exact diagonalisation (ED) stores the full many-body state vector. Each Hubbard site has 4 states. Find the dimension of the half-filled, $S^z = 0$ sector for $N = 16$ and $N = 20$ sites, and the memory of one vector of real double-precision (8-byte) numbers. Compare with the spin-1/2 Heisenberg model on the same clusters. Why can ED not decide the stripe question?],
+  [(4 pts) In determinant quantum Monte Carlo (DQMC), the cost per sweep is $prop beta N^3$ and the average sign is $⟨s⟩ approx e^(-beta N Delta f)$, with $Delta f > 0$. How many samples are needed for a fixed statistical error? A run on $N$ sites has $⟨s⟩ = 0.1$; by what factor does the total cost grow if $N$ is doubled at the same $beta$? Why is this qualitatively worse than the $N^3$ factor?],
+  [(4 pts) A matrix-product state (MPS) with bond dimension $chi$ can carry entanglement entropy $S <= ln chi$ across a cut. The density-matrix renormalisation group (DMRG) optimises an MPS at cost $prop chi^3$. Explain why the cost grows exponentially with the width $W$ of a cylinder. DMRG energies per site on a width-6 cylinder are $-0.7600 t$ at truncation error $2 times 10^(-5)$ and $-0.7630 t$ at $10^(-5)$ (the truncation error is the discarded weight of the reduced density matrix). Extrapolate linearly to zero truncation error, and compare the size of the extrapolation with the energy differences above. Why can the finite width bias the stripe question?],
+  [(2 pts) Benchmarks of this ground state pair DMRG with constrained-path auxiliary-field QMC (AFQMC). AFQMC avoids the sign problem by discarding random walkers whose overlap with a trial wavefunction would change sign. What does this constraint cost? Why does agreement between DMRG and AFQMC carry more weight than a smaller error bar from either one?],
 )
 
 #solution("17", height: 1fr)

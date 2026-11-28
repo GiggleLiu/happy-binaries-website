@@ -7,6 +7,7 @@ import pathlib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
@@ -63,7 +64,7 @@ def tfim_spectra():
     for g, ls, lab in ((1.0, "o-", "A"), (3.0, "s--", "B")):
         psi = tfim(n, g)
         s = schmidt(psi, n, n // 2)
-        k = min(len(s), 24)
+        k = min(len(s), 16)
         axs[0].semilogy(np.arange(1, k + 1), s[:k]**2, ls, color=INK, ms=2.6, lw=0.7, mfc="white", label=lab)
         S = [entropy(schmidt(psi, n, c)) for c in range(1, n)]
         axs[1].plot(range(1, n), S, ls, color=INK, ms=2.6, lw=0.7, mfc="white", label=lab)
@@ -74,7 +75,11 @@ def tfim_spectra():
         print(f"g={g}: S_mid={S[n//2-1]:.4f}  first weights {np.round(w[:6], 8)}  chi(eps<1e-10)={chi}"
               f"  eps(chi=4)={w[4:].sum():.2e}  eps(chi=8)={w[8:].sum():.2e}")
     axs[0].set_xlabel(r"index $\alpha$"); axs[0].set_ylabel(r"$s_\alpha^2$ (middle cut)")
-    axs[0].set_ylim(1e-14, 2); axs[0].set_xlim(0, 25)
+    axs[0].axhline(1e-10, color=GREY, lw=0.6, ls=":", zorder=0)
+    axs[0].set_ylim(1e-14, 2); axs[0].set_xlim(0.5, 16.5)
+    axs[0].set_xticks(range(2, 17, 2)); axs[0].set_yticks([10.0**e for e in range(-14, 1, 2)])
+    axs[0].yaxis.set_minor_locator(matplotlib.ticker.LogLocator(base=10, subs=(1.0,), numticks=20))
+    axs[0].yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     axs[1].set_xlabel(r"cut position $\ell$"); axs[1].set_ylabel(r"$S(\ell)$")
     axs[1].set_xlim(0, 16); axs[1].set_ylim(0, None)
     axs[0].legend(loc="upper right", fontsize=8); axs[1].legend(loc="center", fontsize=8)
@@ -136,12 +141,12 @@ def surface_code():
         poly = plt.Polygon([xy(*pts[0]), xy(*pts[1]), centre], fc=col, ec=INK, lw=0.6, zorder=0)
         ax.add_patch(poly)
         ax.text(lx, ly, lab, ha="center", va="center", fontsize=8)
-    face(0, 0, xc, r"$X_1$"); face(1, 1, xc, r"$X_2$")
-    face(0, 1, zc, r"$Z_2$"); face(1, 0, zc, r"$Z_3$")
-    half([(0, 0), (1, 0)], (-0.6, -0.5), zc, r"$Z_1$", -0.33, -0.5)
-    half([(1, 2), (2, 2)], (2.6, -1.5), zc, r"$Z_4$", 2.33, -1.5)
-    half([(0, 1), (0, 2)], (1.5, 0.6), xc, r"$X_3$", 1.5, 0.3)
-    half([(2, 0), (2, 1)], (0.5, -2.6), xc, r"$X_4$", 0.5, -2.3)
+    face(0, 0, xc, r"$X_\mathrm{a}$"); face(1, 1, xc, r"$X_\mathrm{b}$")
+    face(0, 1, zc, r"$Z_\mathrm{b}$"); face(1, 0, zc, r"$Z_\mathrm{c}$")
+    half([(0, 0), (1, 0)], (-0.6, -0.5), zc, r"$Z_\mathrm{a}$", -0.33, -0.5)
+    half([(1, 2), (2, 2)], (2.6, -1.5), zc, r"$Z_\mathrm{d}$", 2.33, -1.5)
+    half([(0, 1), (0, 2)], (1.5, 0.6), xc, r"$X_\mathrm{c}$", 1.5, 0.3)
+    half([(2, 0), (2, 1)], (0.5, -2.6), xc, r"$X_\mathrm{d}$", 0.5, -2.3)
     err = {(0, 0), (1, 0)}
     for r in range(3):
         for c in range(3):

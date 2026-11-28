@@ -1,7 +1,7 @@
 """Exam version of the Sr source drawing: only the parts Problem 14 uses, labelled by name.
 
 Reuses the device geometry of ~/agentic/motcap-rs/research/scripts (device.py, devplot.py).
-  python3 exam/fig/make_setup_figure.py   ->  exam/fig/setup_side_view.svg
+  python3 exams/fig/make_setup_figure.py   ->  exams/fig/setup_side_view.svg
 """
 import pathlib
 import sys

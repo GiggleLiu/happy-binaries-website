@@ -27,7 +27,12 @@ def roofline():
     I = np.logspace(-2, 3, 400)
     fig, ax = plt.subplots(figsize=(2.9, 2.3))
     ax.loglog(I, np.minimum(P, B * I), color=INK, lw=1.2)
-    ax.text(0.9, B * 0.9 * 1.7, "memory roof", rotation=37, fontsize=8, color=INK, ha="center", va="bottom")
+    ax.set_xlim(0.01, 1000); ax.set_ylim(0.01, 30)
+    fig.tight_layout(pad=0.3)
+    (x0, y0), (x1, y1) = ax.transData.transform([(0.05, B * 0.05), (1.0, B * 1.0)])
+    angle = np.degrees(np.arctan2(y1 - y0, x1 - x0))
+    ax.text(0.3, B * 0.3 * 2.0, "memory roof", rotation=angle, rotation_mode="anchor",
+            fontsize=8, color=INK, ha="center", va="bottom")
     ax.text(60, P * 1.25, "compute roof", fontsize=8, color=INK, ha="center")
     pts = {"A": (2 / 24, 0.15), "B": (341, 8.5), "C": (4 / 16, 0.19)}
     for k, (x, y) in pts.items():
@@ -52,18 +57,18 @@ def flame():
     for lev, x0, w, name in frames:
         ax.add_patch(plt.Rectangle((x0, lev), w, 0.92, fc=shades[lev], ec=INK, lw=0.6))
         if 10 <= w < 20:
-            ax.text(x0 + w / 2, lev + 0.46, f"{name}\n{w}%", ha="center", va="center", fontsize=6.5, family="monospace", linespacing=0.95)
+            ax.text(x0 + w / 2, lev + 0.46, f"{name}\n{w}%", ha="center", va="center", fontsize=6.5, family="monospace", linespacing=1.2)
         elif w >= 20:
             ax.text(x0 + w / 2, lev + 0.46, f"{name}  {w}%", ha="center", va="center", fontsize=7, family="monospace")
         elif w >= 5:
             ax.text(x0 + w / 2, lev + 0.46, f"{w}%", ha="center", va="center", fontsize=6.5, family="monospace")
-    ax.annotate("measure", (97.5, 1.92), (82, 3.25), fontsize=7, family="monospace", ha="center",
-                arrowprops=dict(arrowstyle="-", lw=0.5, color=INK))
-    ax.annotate("magnetization", (94.5, 2.92), (97, 3.25), fontsize=7, family="monospace", ha="center",
-                arrowprops=dict(arrowstyle="-", lw=0.5, color=INK))
-    ax.annotate("io 2%", (99, 1.9), (108, 1.46), fontsize=7, family="monospace", ha="left", va="center",
+    ax.annotate("magnetization", (94.5, 2.95), (94.5, 3.5), fontsize=7, family="monospace", ha="center",
+                va="bottom", arrowprops=dict(arrowstyle="-", lw=0.5, color=INK))
+    ax.annotate("measure", (97.4, 1.92), (102, 2.8), fontsize=7, family="monospace", ha="left", va="center",
                 arrowprops=dict(arrowstyle="-", lw=0.5, color=INK), annotation_clip=False)
-    ax.set_xlim(0, 100); ax.set_ylim(0, 3.6)
+    ax.annotate("io 2%", (99, 1.5), (102, 1.3), fontsize=7, family="monospace", ha="left", va="center",
+                arrowprops=dict(arrowstyle="-", lw=0.5, color=INK), annotation_clip=False)
+    ax.set_xlim(0, 100); ax.set_ylim(0, 3.95)
     ax.set_yticks([]); ax.set_xlabel("share of samples (%)")
     for s in ("left", "right", "top"):
         ax.spines[s].set_visible(False)

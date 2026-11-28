@@ -4,7 +4,7 @@
 //   13 atom-light interaction (Foot ch. on two-level atoms and light shifts)
 //   -> 14 laser cooling and trapping (Foot; Metcalf & van der Straten)
 //   -> 15 Rydberg atoms -> 16 Rydberg blockade and gates (Saffman, Walker & Molmer, RMP 2010)
-//   -> 17 coherence and measurement. Parts I and II follow the same order.
+//   -> 17 coherence and measurement. Parts I and II follow roughly the same order.
 //
 // Figure: fig/setup_side_view.svg from fig/make_setup_figure.py (device geometry of the motcap
 // tutorial, only the parts Problem 14 uses, labelled by name).
@@ -23,7 +23,7 @@
     Constants, atomic data and formulas are on the last page.
     Parts I and II need no justification. In Part II, give two significant figures unless the answer is exact.
     In Part III, show your reasoning; one significant figure is enough for estimates.
-    Throughout, $Omega$, $Delta$, $Gamma$ and $delta$ are angular frequencies; a frequency in Hz is written as, e.g., $Delta slash 2 pi$.
+    Throughout, $Omega$, $Delta$, $Gamma$, $delta$ and $omega$ are angular frequencies; a frequency in Hz is written as, e.g., $Delta slash 2 pi$.
   ],
 )
 
@@ -31,17 +31,17 @@
 Mark each statement True (T) or False (F). Each question is worth 2 points.
 
 #enum(
-  [#tffill() A tweezer tuned to the blue of the atomic resonance traps ground-state atoms at its intensity maximum.
+  [#tffill() A tweezer tuned to the blue of a two-level atom's resonance traps ground-state atoms at its intensity maximum.
     #solution("1")],
   [#tffill() In a red-detuned laser beam, the ground and excited states of a two-level atom are both shifted down in energy.
     #solution("2")],
-  [#tffill() The Doppler cooling limit depends on the wavelength of the cooling light.
+  [#tffill() The Doppler temperature $T_D$ depends on the wavelength of the cooling light.
     #solution("3")],
-  [#tffill() Optical molasses alone confines atoms in position.
+  [#tffill() #super[88]Sr can be cooled below its Doppler temperature by polarization-gradient cooling on the $461 "nm"$ blue line.
     #solution("4")],
-  [#tffill() The restoring force of a MOT vanishes where the magnetic field is zero.
+  [#tffill() An atom excited to a Rydberg state stays trapped at the focus of an $850 "nm"$ tweezer, like a ground-state atom.
     #solution("5")],
-  [#tffill() Light-assisted collisions (inelastic collisions of two atoms in near-resonant light) make a small tweezer hold either 0 or 1 atom after loading.
+  [#tffill() Estimating a probability $P_1 approx 1 slash 2$ to a statistical uncertainty of $0.01$ takes about 2500 repetitions of the experiment.
     #solution("6")],
 )
 
@@ -53,13 +53,13 @@ Each question is worth 3 points.
     #solution("7")],
   [The Doppler temperature of the #super[88]Sr blue line is $T_D =$ #underscore(60pt) mK.
     #solution("8")],
-  [The binding energy of the Rb $70S$ state is $|E_(70)| slash h =$ #underscore(60pt) GHz.
-    #solution("9")],
   [A two-level atom on the Rb D2 line is driven at saturation parameter $s = 3$. As the laser frequency is scanned, the scattering rate has a full width at half maximum of #underscore(60pt) MHz.
+    #solution("9")],
+  [The binding energy of the Rb $70S$ state is $|E_(70)| slash h =$ #underscore(60pt) GHz.
     #solution("10")],
   [At a Förster resonance, two dipole-coupled pair states of Rydberg atoms are degenerate. The interaction then scales with distance as $1 slash R^k$ with $k =$ #underscore(40pt).
     #solution("11")],
-  [A Ramsey sequence has free-evolution time $T = 1 "ms"$ (neglect the pulse durations). As the detuning is scanned, the central fringe has a full width at half maximum of #underscore(60pt) Hz in $delta slash 2 pi$.
+  [An atom emits photons isotropically. An imaging lens with numerical aperture $"NA" = 0.5$ collects a fraction #underscore(60pt) of them.
     #solution("12")],
 )
 
@@ -108,7 +108,7 @@ Each question is worth 3 points.
   [(4 pts) Give the scaling with $n^*$ of the binding energy, the orbit radius, the dipole moment between neighbouring Rydberg states, and the radiative lifetime, with a one-line reason for each. Use second-order perturbation theory to show that $C_6 prop (n^*)^11$.],
   [(4 pts) The effective Rabi frequency is $Omega_"eff" = Omega_1 Omega_2 slash 2 Delta$, and the mean $6P$ population is $(Omega_1^2 + Omega_2^2) slash 8 Delta^2$. Find the probability of scattering a photon from $6P$ during a $pi$ pulse, as a function of $Delta$ and $Omega_1 slash Omega_2$. Which ratio is best? What prevents making $|Delta|$ arbitrarily large?],
   [(3 pts) Higher $n$ gives stronger interactions but more sensitivity to stray electric fields (polarisability $prop (n^*)^7$). At room temperature, blackbody radiation also drives transitions to neighbouring Rydberg states. By what factor does the stray-field Stark shift grow from $n = 70$ to $n = 100$? Why does the room-temperature lifetime grow more slowly with $n$ than the radiative lifetime? Why do experiments mostly use $n approx 50$--$80$?],
-  [(3 pts) The blockade radius is defined by $C_6 slash R_b^6 = hbar Omega_"eff"$. Evaluate it for $70S$ with $Omega_"eff" slash 2 pi = 2 "MHz"$. By what factor must $Omega_"eff"$ change to halve $R_b$, and how much more laser power does that take? What does this imply for how $R_b$ is set in practice?],
+  [(3 pts) The blockade radius is defined by $C_6 slash R_b^6 = hbar Omega_"eff"$. Evaluate it for $70S$ with $Omega_"eff" slash 2 pi = 2 "MHz"$. By what factor must $Omega_"eff"$ change to halve $R_b$, and, at fixed $Delta$, how much more laser power does that take? What does this imply for how $R_b$ is set in practice?],
 )
 
 #solution("15", height: 1fr)
@@ -118,7 +118,7 @@ Each question is worth 3 points.
 #problem(16, 14)[*Rydberg blockade and entangling gates.* Two atoms are each driven resonantly $|1⟩ <-> |r⟩$ with Rabi frequency $Omega$; the state $|0⟩$ is not coupled. When both atoms are in $|r⟩$ the energy is raised by $V = C_6 slash R^6$.]
 
 #enum(numbering: "(a)",
-  [(5 pts) For input $|11⟩$, write $H$ in the basis $\{|11⟩, |W⟩, |r r⟩\}$ with $|W⟩ = (|1 r⟩ + |r 1⟩) slash sqrt(2)$. Show that $|11⟩ <-> |W⟩$ couples with matrix element $hbar sqrt(2) Omega slash 2$, and that the antisymmetric state $(|1 r⟩ - |r 1⟩) slash sqrt(2)$ is not coupled. For $V >> hbar Omega$, at what frequency does the pair oscillate? Check your answer against the measured data in the figure. Estimate the largest population of $|r r⟩$.],
+  [(5 pts) For input $|11⟩$, write $H$ in the basis $\{|11⟩, |W⟩, |r r⟩\}$ with $|W⟩ = (|1 r⟩ + |r 1⟩) slash sqrt(2)$. Show that $|11⟩ <-> |W⟩$ couples with matrix element $hbar sqrt(2) Omega slash 2$, and that the antisymmetric state $(|1 r⟩ - |r 1⟩) slash sqrt(2)$ is not coupled. For $V >> hbar Omega$, at what frequency does the pair oscillate? Check your answer against the data in the figure below. Estimate the largest population of $|r r⟩$.],
   [(3 pts) *Jaksch protocol*: a $pi$ pulse on the control atom, a $2 pi$ pulse on the target, and a second $pi$ pulse on the control with the same laser phase. Assume $V >> hbar Omega$. A resonant $2 pi$ rotation returns a state with a sign $-1$. Find the sign ($plus.minus 1$) acquired by $|00⟩$, $|01⟩$, $|10⟩$, $|11⟩$ (control first). Show that the gate equals the controlled-Z gate, $"CZ" = "diag"(1, 1, 1, -1)$, up to single-qubit $Z = "diag"(1, -1)$ gates. Where exactly is the blockade used?],
   [(6 pts) *Error budget.* Rydberg decay gives an error $epsilon_d = A slash (Omega tau)$, and imperfect blockade gives $epsilon_b = B hbar^2 Omega^2 slash V^2$, where $A$, $B$ are constants of order one and $tau$ is the Rydberg lifetime. Explain the physical origin of each scaling. Find the optimal $Omega$ and show that the minimum error scales as $(hbar slash V tau)^(2 slash 3)$. Evaluate it for $A = B = 1$, $tau = 150 mu"s"$, $V slash h = 100 "MHz"$. Which helps more: doubling $V$ or doubling $tau$? By what factor is the error multiplied?],
 )
@@ -132,7 +132,7 @@ Each question is worth 3 points.
 #problem(17, 14)[*Coherence and measurement.* The qubit is stored in two hyperfine ground states of #super[87]Rb, $|0⟩$ and $|1⟩$, in the tweezer of Problem 13. A Ramsey sequence ($pi slash 2$ pulse, wait $T$, $pi slash 2$ pulse) with detuning $delta$ gives $P_1 = (1 + cos delta T) slash 2$.]
 
 #enum(numbering: "(a)",
-  [(6 pts) *Thermal dephasing.* Atoms at temperature $T_a$ sample different trap intensities, so their qubit frequencies differ. Model $delta$ as Gaussian with mean $macron(delta)$ and standard deviation $sigma approx delta_0 k_B T_a slash U_0$ ($delta_0$ from Problem 13(d)). Show that $⟨P_1⟩ = [1 + C(T) cos macron(delta) T] slash 2$ with contrast $C(T) = e^(-sigma^2 T^2 slash 2)$. Evaluate $T_2^*$, defined by $C = 1 slash e$, for $delta_0 slash 2 pi = 5 "kHz"$, $U_0 slash k_B = 1 "mK"$, $T_a = 20 mu"K"$. The figure shows a Ramsey signal measured on a hotter sample in the same trap. Read off $T_2^*$ and $macron(delta) slash 2 pi$, and estimate the sample temperature. If the trap is lowered adiabatically to $U_0 slash 4$ before the sequence, does $T_2^*$ get longer or shorter, and by what factor?],
+  [(6 pts) *Thermal dephasing.* Atoms at temperature $T_a$ sample different trap intensities, so their qubit frequencies differ. Model $delta$ as Gaussian with mean $macron(delta)$ and standard deviation $sigma approx delta_0 k_B T_a slash U_0$ ($delta_0$ from Problem 13(d)). Show that $⟨P_1⟩ = [1 + C(T) cos macron(delta) T] slash 2$ with contrast $C(T) = e^(-sigma^2 T^2 slash 2)$. Evaluate $T_2^*$, defined by $C = 1 slash e$, for $delta_0 slash 2 pi = 5 "kHz"$, $U_0 slash k_B = 1 "mK"$, $T_a = 20 mu"K"$. The figure below shows a Ramsey signal from a hotter sample in the same trap. Read off $T_2^*$ and $macron(delta) slash 2 pi$, and estimate the sample temperature. If the trap is lowered adiabatically to $U_0 slash 4$ before the sequence, does $T_2^*$ get longer or shorter, and by what factor?],
   [(4 pts) *Spin echo.* A $pi$ pulse at $T slash 2$ reverses the sign of the phase accumulated afterwards. For frequency noise $delta(t)$ with correlation time $tau_c$, explain when the echo removes it and when it does not. In a tweezer array, the echo extends the coherence from milliseconds to hundreds of milliseconds. What does this tell you about the dominant noise? How would you suppress faster noise?],
   [(4 pts) *Readout.* Each scattered $780 "nm"$ photon heats the atom by about $2 E_r$. Find $E_r slash k_B$, and the number of photons that would heat an uncooled atom out of a $1 "mK"$ trap. Detecting 100 photons with $2%$ total efficiency needs how many scattered photons? Is cooling during imaging required? Error correction images some atoms in the middle of a computation while their neighbours must keep their state. Why can the imaging light harm a neighbour? Give one remedy.],
 )
@@ -158,9 +158,9 @@ Each question is worth 3 points.
     [$6P_(3 slash 2)$], [lifetime $tau_(6P) = 120 "ns"$],
     [Qubit], [hyperfine splitting $omega_"hf" slash 2 pi = 6.8 "GHz"$],
     [$n S$ series], [quantum defect $delta_S = 3.13$],
-    [$70S$], [$C_6 slash h = 870 "GHz" mu"m"^6$; lifetime at 300 K: $150 mu"s"$],
+    [$70S$], [$C_6 slash h = 860 "GHz" mu"m"^6$; lifetime at 300 K: $150 mu"s"$],
     table.cell(colspan: 2)[*#super[88]Sr*, $m = 1.46 times 10^(-25) "kg"$],
-    [Blue line $""^1S_0 -> ""^1P_1$], [$lambda = 461 "nm"$, $Gamma slash 2 pi = 30.5 "MHz"$],
+    [Blue line $""^1S_0 -> ""^1P_1$], [$lambda = 461 "nm"$, $Gamma slash 2 pi = 30.2 "MHz"$],
   )
 
   - Scattering rate: $R_"sc" = (Gamma slash 2) dot s slash (1 + s + 4 Delta^2 slash Gamma^2)$, $s = I slash I_"sat" = 2 Omega^2 slash Gamma^2$.

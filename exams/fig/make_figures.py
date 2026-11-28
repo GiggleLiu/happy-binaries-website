@@ -68,15 +68,15 @@ def blockade_rabi():
     ax.plot(td, np.clip(p1(td) + rng.normal(0, 0.03, td.size), 0, 1), "ko", ms=3, mfc="w", label="one atom")
     ax.plot(td, np.clip(p2(td) + rng.normal(0, 0.03, td.size), 0, 1), "ks", ms=3, label=r"two atoms, $R < R_b$")
     ax.set_xlabel(r"pulse duration $t$ ($\mu$s)")
-    ax.set_ylabel("Rydberg excitation")
+    ax.set_ylabel(r"Rydberg atoms $\langle n_r \rangle$")
     ax.set_ylim(-0.05, 1.12); ax.set_xlim(0, 2)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=7.5, handletextpad=0.3, columnspacing=1.0)
     save(fig, "blockade_rabi")
 
 
 def ramsey():
-    """Ramsey signal with Gaussian dephasing, T2* = 1.15 ms, delta/2pi = 2 kHz."""
-    t2s, f = 1.15, 2.0  # ms, kHz
+    """Ramsey signal with Gaussian dephasing at 40 uK (T2* = 2.25 ms / 2), delta/2pi = 2 kHz."""
+    t2s, f = np.sqrt(2) / (2 * np.pi * 0.2), 2.0  # ms, kHz; sigma/2pi = 200 Hz at 40 uK
     T = np.linspace(0, 3, 600)
     Td = np.linspace(0, 3, 61)
     sig = lambda x: 0.5 * (1 + np.exp(-(x / t2s) ** 2) * np.cos(2 * np.pi * f * x))
@@ -109,37 +109,57 @@ def eit():
 
 
 def sidebands():
-    """Trapped-ion spectrum near the carrier, nbar = 0.25, resolved sidebands."""
-    nbar, eta = 0.25, 0.1
-    d = np.linspace(-1.5, 1.5, 3000)  # detuning / nu
-    w = 0.04
-    line = lambda x0: 1 / (1 + ((d - x0) / w) ** 2)
-    carrier = 0.95 * line(0)
-    blue = 0.40 * line(1.0)
-    red = 0.40 * nbar / (nbar + 1) * line(-1.0)
-    p = carrier + blue + red
-    dd = np.linspace(-1.5, 1.5, 121)
-    pd = np.interp(dd, d, p) + rng.normal(0, 0.012, dd.size)
-    fig, ax = plt.subplots(figsize=(3.2, 1.9))
-    ax.plot(d, p, "k-", lw=0.7)
-    ax.plot(dd, np.clip(pd, 0, 1), "ko", ms=2.2, mfc="w")
-    ax.set_xlabel(r"laser detuning $\delta/\nu$")
-    ax.set_ylabel(r"$P_e$")
-    ax.set_xlim(-1.5, 1.5); ax.set_ylim(-0.03, 1.02)
+    """Red and blue sideband scans of a thermal ion (nbar = 0.25, eta = 0.1).
+
+    A weak square pulse of length t drives each resonance coherently: for
+    phonon number n, P_e = O^2/(O^2+D^2) sin^2(sqrt(O^2+D^2) t/2), with
+    O = Omega (carrier), eta sqrt(n) Omega (red), eta sqrt(n+1) Omega (blue).
+    The sideband pulse area eta*Omega*t/2 = 0.35 keeps P_e small (weak probe).
+    """
+    nbar, eta, nu = 0.25, 0.1, 1.0
+    t = 100.0 / nu                      # long pulse: Fourier width << nu
+    Om = 2 * 0.35 / (eta * t)           # carrier Rabi frequency (<< nu)
+    n = np.arange(40)
+    pn = nbar**n / (nbar + 1) ** (n + 1)
+    def pe(d):
+        tot = np.zeros_like(d)
+        for x0, O in ((0.0, Om * np.ones_like(n, float)),
+                      (-nu, eta * np.sqrt(n) * Om), (nu, eta * np.sqrt(n + 1) * Om)):
+            D = d[:, None] - x0
+            W2 = O[None, :] ** 2 + D**2 + 1e-300  # red n=0 has O=0
+            tot += np.sum(pn * O**2 / W2 * np.sin(np.sqrt(W2) * t / 2) ** 2, axis=1)
+        return tot
+    fig, axs = plt.subplots(1, 2, figsize=(3.6, 1.8), sharey=True)
+    for ax, c in zip(axs, (-1.0, 1.0)):
+        d = np.linspace(c - 0.12, c + 0.12, 1500)
+        dd = np.linspace(c - 0.12, c + 0.12, 41)
+        pd = pe(dd) + rng.normal(0, 0.004, dd.size)
+        ax.plot(d, pe(d), "k-", lw=0.7)
+        ax.plot(dd, np.clip(pd, 0, 1), "ko", ms=2.2, mfc="w")
+        ax.set_xlim(c - 0.12, c + 0.12)
+        ax.set_xticks([c - 0.08, c, c + 0.08])
+        ax.set_xlabel(r"$\delta/\nu$")
+    axs[0].set_ylim(-0.005, 0.17)
+    axs[0].set_ylabel(r"$P_e$")
+    axs[0].set_title("red sideband", fontsize=8)
+    axs[1].set_title("blue sideband", fontsize=8)
     save(fig, "ion_sidebands")
 
 
 def time_of_flight():
     """Momentum distributions of lattice bosons for two coherence lengths."""
     L = 21
-    r = np.arange(L) - L // 2
     k = np.linspace(-3 * np.pi, 3 * np.pi, 301)
     KX, KY = np.meshgrid(k, k)
     wannier = np.exp(-(KX**2 + KY**2) / (2 * (4.5) ** 2))
 
     def nk(xi):
-        g = np.exp(-np.abs(r) / xi)
-        s = np.array([np.sum(g * np.cos(kk * r)) for kk in k])
+        # Finite chain: sum_{i,j} e^{-|i-j|/xi} e^{ik(i-j)}, i.e. each
+        # separation d weighted by its multiplicity L - |d|. The matrix
+        # e^{-|i-j|/xi} is positive definite, so n(k) >= 0.
+        d = np.arange(-(L - 1), L)
+        g = (L - np.abs(d)) * np.exp(-np.abs(d) / xi)
+        s = np.array([np.sum(g * np.cos(kk * d)) for kk in k])
         return wannier * np.outer(s, s)
 
     fig, axs = plt.subplots(1, 2, figsize=(4.0, 2.1))
@@ -157,14 +177,14 @@ def phase_diagram():
     p = np.linspace(0, 0.32, 400)
     tn = 325 * np.clip(1 - (p / 0.025) ** 2, 0, None)
     tc = np.clip(95 * (1 - 82.6 * (p - 0.16) ** 2), 0, None)
-    tstar = np.clip(450 * (1 - p / 0.20), 0, None)
+    tstar = np.clip(480 * (1 - p / 0.22), 0, None)  # enters the dome on the overdoped side
     fig, ax = plt.subplots(figsize=(3.0, 2.1))
     ax.plot(p[tn > 0], tn[tn > 0], "k-", lw=1.0)
     ax.fill_between(p, 0, tc, color="0.82", lw=0)
     ax.plot(p, tc, "k-", lw=1.0)
     m = (tstar > tc)
     ax.plot(p[m], tstar[m], "k--", lw=0.9)
-    ax.text(0.006, 120, "AF", fontsize=8)
+    ax.text(0.002, 25, "AF", fontsize=7.5)
     ax.text(0.135, 35, "SC", fontsize=8)
     ax.text(0.075, 230, r"$T^*$", fontsize=8)
     ax.text(0.25, 160, "metal", fontsize=8)
@@ -175,16 +195,16 @@ def phase_diagram():
 
 
 def arpes_map():
-    """Spectral weight at E_F of a d-wave superconductor (t' = -0.3t, p ~ 0.15)."""
-    t, tp, mu = 1.0, -0.3, -0.95
+    """Spectral weight at E_F of a d-wave superconductor (t' = -0.3t, mu = -t gives p = 0.145)."""
+    t, tp, mu = 1.0, -0.3, -1.0
     k = np.linspace(-np.pi, np.pi, 501)
     KX, KY = np.meshgrid(k, k)
     xi = -2 * t * (np.cos(KX) + np.cos(KY)) - 4 * tp * np.cos(KX) * np.cos(KY) - mu
-    gap = 0.25 * (np.cos(KX) - np.cos(KY)) / 2
-    G = 0.06
+    gap = 0.35 * (np.cos(KX) - np.cos(KY)) / 2
+    G = 0.03
     A = G / (xi**2 + gap**2 + G**2)
     fig, ax = plt.subplots(figsize=(2.3, 2.3))
-    ax.imshow(A, cmap="gray_r", origin="lower", extent=[-1, 1, -1, 1], vmax=np.percentile(A, 99.5))
+    ax.imshow(A, cmap="gray_r", origin="lower", extent=[-1, 1, -1, 1], vmax=0.35 * A.max())
     ax.set_xticks([-1, 0, 1]); ax.set_yticks([-1, 0, 1])
     ax.set_xticklabels([r"$-\pi$", "0", r"$\pi$"]); ax.set_yticklabels([r"$-\pi$", "0", r"$\pi$"])
     ax.set_xlabel(r"$k_x$"); ax.set_ylabel(r"$k_y$")

@@ -1,106 +1,93 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const tests = [
+const exams = [
   {
     title: 'Atomic Physics for Neutral-Atom Quantum Computing',
     pdf: '/assets/exams/neutral-atom-qc.pdf',
-    topics: 'Two-level atom, optical tweezers and light shifts, laser cooling and the MOT source, array rearrangement, Rydberg atoms and blockade, the CZ gate and its error budget, qubit coherence and readout.',
-    refs: [
-      'C. J. Foot, <em>Atomic Physics</em> (Oxford University Press, 2005).',
-      'H. J. Metcalf and P. van der Straten, <em>Laser Cooling and Trapping</em> (Springer, 1999).',
-      'M. Saffman, T. G. Walker and K. Mølmer, <a href="https://doi.org/10.1103/RevModPhys.82.2313">Quantum information with Rydberg atoms</a>, Rev. Mod. Phys. 82, 2313 (2010).',
+    scope: 'From the two-level atom to the Rydberg CZ gate.',
+    read: [
+      'Foot, <em>Atomic Physics</em>',
+      'Metcalf and van der Straten, <em>Laser Cooling and Trapping</em>',
+      'Saffman, Walker and Mølmer, <a href="https://doi.org/10.1103/RevModPhys.82.2313">RMP 82, 2313</a>',
     ],
   },
   {
     title: 'Modern Atomic and Optical Physics II',
     pdf: '/assets/exams/modern-amo-ii.pdf',
-    topics: 'Master equation and spontaneous emission, cavity QED and the Purcell effect, EIT and slow light, rapid adiabatic passage and STIRAP, Doppler, Sisyphus and sideband cooling, Bose–Einstein condensates, Bogoliubov theory, the Bose–Hubbard model.',
-    refs: [
-      'C. J. Foot, <em>Atomic Physics</em> (Oxford University Press, 2005).',
-      'C. Cohen-Tannoudji, J. Dupont-Roc and G. Grynberg, <em>Atom–Photon Interactions</em> (Wiley, 1992).',
-      'C. J. Pethick and H. Smith, <em>Bose–Einstein Condensation in Dilute Gases</em>, 2nd ed. (Cambridge University Press, 2008).',
-      'M. Fleischhauer, A. Imamoglu and J. P. Marangos, <a href="https://doi.org/10.1103/RevModPhys.77.633">Electromagnetically induced transparency</a>, Rev. Mod. Phys. 77, 633 (2005).',
+    scope: 'Open systems, cavity QED, laser cooling and Bose gases.',
+    read: [
+      'Foot, <em>Atomic Physics</em>',
+      'Cohen-Tannoudji et al., <em>Atom–Photon Interactions</em>',
+      'Pethick and Smith, <em>Bose–Einstein Condensation in Dilute Gases</em>',
     ],
   },
   {
     title: 'Theory and Computation of High-Temperature Superconductors',
     pdf: '/assets/exams/hts-theory.pdf',
-    topics: 'DFT and DFT+U, charge-transfer insulators and the Zhang–Rice singlet, Hartree–Fock theory of the Hubbard model, d-wave pairing and phase fluctuations, DMFT and cluster extensions, QMC, DMRG and the logic of benchmarks.',
-    refs: [
-      'R. M. Martin, <em>Electronic Structure: Basic Theory and Practical Methods</em> (Cambridge University Press, 2004).',
-      'P. Coleman, <em>Introduction to Many-Body Physics</em> (Cambridge University Press, 2015).',
-      'P. A. Lee, N. Nagaosa and X.-G. Wen, <a href="https://doi.org/10.1103/RevModPhys.78.17">Doping a Mott insulator</a>, Rev. Mod. Phys. 78, 17 (2006).',
-      'A. Georges, G. Kotliar, W. Krauth and M. J. Rozenberg, <a href="https://doi.org/10.1103/RevModPhys.68.13">Dynamical mean-field theory</a>, Rev. Mod. Phys. 68, 13 (1996).',
+    scope: 'Mott physics, d-wave pairing and the numerical methods behind them.',
+    read: [
+      'Martin, <em>Electronic Structure</em>',
+      'Coleman, <em>Introduction to Many-Body Physics</em>',
+      'Lee, Nagaosa and Wen, <a href="https://doi.org/10.1103/RevModPhys.78.17">RMP 78, 17</a>',
     ],
   },
   {
     title: 'Scientific Computing I: Algorithms',
     pdf: '/assets/exams/scientific-computing-algorithms.pdf',
-    topics: 'Molecular dynamics and automatic differentiation, Monte Carlo sampling and honest error bars, energy-based models and flow matching, tensor networks for inference and compression, reductions of hard problems and exact optimization by branch and bound.',
-    refs: [
-      'J.-G. Liu, <a href="https://scfp.jinguo-group.science/"><em>Scientific Computing for Physicists</em></a> (our group\'s book).',
-      'D. Frenkel and B. Smit, <em>Understanding Molecular Simulation</em>, 2nd ed. (Academic Press, 2002).',
-      'M. E. J. Newman and G. T. Barkema, <em>Monte Carlo Methods in Statistical Physics</em> (Oxford University Press, 1999).',
-      'D. J. C. MacKay, <em>Information Theory, Inference, and Learning Algorithms</em> (Cambridge University Press, 2003).',
-      'C. Moore and S. Mertens, <em>The Nature of Computation</em> (Oxford University Press, 2011).',
+    scope: 'Simulation, sampling, generative models, inference and exact optimization.',
+    read: [
+      'Liu, <a href="https://scfp.jinguo-group.science/"><em>Scientific Computing for Physicists</em></a>',
+      'Frenkel and Smit, <em>Understanding Molecular Simulation</em>',
+      'Moore and Mertens, <em>The Nature of Computation</em>',
     ],
   },
   {
     title: 'Scientific Computing II: Engineering',
     pdf: '/assets/exams/scientific-computing-engineering.pdf',
-    topics: 'Agentic coding and the harness (context, memory, skills, tests, git and CI), mutation testing and formal proofs in Lean, honest benchmarking and profiling, caches and floating point, GPUs and the roofline model, clusters, Slurm and parallel scaling, JSON, security and the service stack.',
-    refs: [
-      'J.-G. Liu, <a href="https://scfp.jinguo-group.science/"><em>Scientific Computing for Physicists</em></a> (our group\'s book).',
-      'G. Wilson et al., <a href="https://doi.org/10.1371/journal.pbio.1001745">Best practices for scientific computing</a>, PLoS Biol. 12, e1001745 (2014).',
-      'S. Williams, A. Waterman and D. Patterson, <a href="https://doi.org/10.1145/1498765.1498785">Roofline: an insightful visual performance model for multicore architectures</a>, Commun. ACM 52, 65 (2009).',
-      'G. Hager and G. Wellein, <em>Introduction to High Performance Computing for Scientists and Engineers</em> (CRC Press, 2010).',
-      'J. Avigad, K. Buzzard, R. Y. Lewis and P. Massot, <a href="https://leanprover-community.github.io/mathematics_in_lean/"><em>Mathematics in Lean</em></a>.',
+    scope: 'Coding agents, tests and proofs, profiling, GPUs, clusters and services.',
+    read: [
+      'Liu, <a href="https://scfp.jinguo-group.science/"><em>Scientific Computing for Physicists</em></a>',
+      'Hager and Wellein, <em>High Performance Computing for Scientists and Engineers</em>',
+      '<a href="https://leanprover-community.github.io/mathematics_in_lean/"><em>Mathematics in Lean</em></a>',
     ],
   },
   {
     title: 'Tensor Networks',
     pdf: '/assets/exams/tensor-networks.pdf',
-    topics: 'Einsum notation and contraction order, treewidth and slicing, matrix product states, canonical forms, TEBD and DMRG, automatic differentiation of tensor networks, tropical and generic tensor networks, circuits, channels and tensor-network decoding of the surface code, symmetric tensors, fusion trees and anyons.',
-    refs: [
-      'J.-G. Liu, <a href="https://github.com/GiggleLiu/tutorial-tensornetwork">Circuit simulation and quantum error correction with tensor networks</a> (our group\'s lecture note).',
-      'U. Schollwöck, <a href="https://doi.org/10.1016/j.aop.2010.09.012">The density-matrix renormalization group in the age of matrix product states</a>, Ann. Phys. 326, 96 (2011).',
-      'J. I. Cirac, D. Pérez-García, N. Schuch and F. Verstraete, <a href="https://doi.org/10.1103/RevModPhys.93.045003">Matrix product states and projected entangled pair states</a>, Rev. Mod. Phys. 93, 045003 (2021).',
-      'T. Xiang, <em>Density Matrix and Tensor Network Renormalization</em> (Cambridge University Press, 2023).',
-      'H.-J. Liao, J.-G. Liu, L. Wang and T. Xiang, <a href="https://doi.org/10.1103/PhysRevX.9.031041">Differentiable programming tensor networks</a>, Phys. Rev. X 9, 031041 (2019).',
-      'J.-G. Liu, L. Wang and P. Zhang, <a href="https://doi.org/10.1103/PhysRevLett.126.090506">Tropical tensor network for ground states of spin glasses</a>, Phys. Rev. Lett. 126, 090506 (2021).',
-      'J. Haegeman, L. Devos et al., <a href="https://jutho.github.io/TensorKit.jl/stable/">TensorKit.jl documentation</a>: symmetric tensors and fusion categories.',
+    scope: 'Contraction order, matrix product states, differentiable and generic networks, codes and symmetries.',
+    read: [
+      'Liu, <a href="https://github.com/GiggleLiu/tutorial-tensornetwork">lecture note</a>',
+      'Schollwöck, <a href="https://doi.org/10.1016/j.aop.2010.09.012">Ann. Phys. 326, 96</a>',
+      '<a href="https://jutho.github.io/TensorKit.jl/stable/">TensorKit.jl</a> documentation',
     ],
   },
 ];
 ---
 <Base title="Grill me"
-      description="Virtual exams for learning: atomic physics, quantum optics, superconductivity, scientific computing and tensor networks.">
+      description="Closed-book exams for learning the language of our fields.">
   <h1>Grill me</h1>
   <p>
-    Grill me is a place to learn. We post virtual exams here, one for each field our group works in.
-    Nobody grades them.
-    They exist so that we speak the same language.
-    When one of us says "canonical form", "blockade radius" or "integrated autocorrelation time",
-    the rest of us should know what it means and how to compute it.
-  </p>
-  <p>
-    Each exam takes about three hours and is worth 100 points:
-    true/false questions, fill in the blanks, and five longer problems.
-    Take one closed book.
-    A question that stumps you shows you what to read next, and the reference texts are listed with each exam.
-    If you find a mistake or have a better question, tell us.
+    A place to learn. Each exam checks whether we mean the same thing by the same words,
+    and whether we can compute with them. Nobody grades them.
+    Take one closed book in three hours; where you get stuck, read next.
+    Found a mistake? Tell us.
   </p>
 
-  {tests.map((t) => (
-    <section class="section">
-      <h2>{t.title}</h2>
-      <p><strong>Topics.</strong> {t.topics}</p>
-      <p><a href={t.pdf}>Download the exam (PDF)</a></p>
-      <p><strong>Reference texts</strong></p>
-      <ul>
-        {t.refs.map((r) => <li set:html={r} />)}
-      </ul>
-    </section>
-  ))}
+  <ul class="exams">
+    {exams.map((e) => (
+      <li>
+        <a class="title" href={e.pdf}>{e.title}</a> <span class="meta">PDF</span>
+        <div>{e.scope}</div>
+        <div class="meta">Read: <span set:html={e.read.join(' · ')} /></div>
+      </li>
+    ))}
+  </ul>
 </Base>
+
+<style>
+  .exams { list-style: none; padding: 0; margin: 2rem 0 0; }
+  .exams li { border-top: 1px solid var(--border); padding: 1rem 0; }
+  .exams .title { font-weight: 600; font-size: 1.08rem; }
+  .exams .meta a { color: inherit; }
+</style>
