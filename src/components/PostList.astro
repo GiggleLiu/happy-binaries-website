@@ -3,23 +3,29 @@ import { postUrl } from '../lib/blog';
 import type { CollectionEntry } from 'astro:content';
 interface Props { posts: CollectionEntry<'blog'>[]; }
 const { posts } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
-<ul class="postlist">
+<div class="posts">
   {posts.map((p) => (
-    <li>
-      <span class="meta">{p.data.date.toISOString().slice(0, 10)}</span>
-      <div>
-        <a href={postUrl(p)}>{p.data.title}</a>
-        <p class="meta">{p.data.description}</p>
+    <article>
+      <p class="meta">{fmt(p.data.date)}</p>
+      <h2><a href={postUrl(p)}>{p.data.title}</a></h2>
+      <p class="excerpt">{p.data.description}</p>
+      <p class="foot">
+        <a class="more" href={postUrl(p)}>Continue reading →</a>
         <span>{p.data.tags.map((t) => <a class="tag" href={`/blog/tags/${encodeURIComponent(t)}/`}>{t}</a>)}</span>
-      </div>
-    </li>
+      </p>
+    </article>
   ))}
-</ul>
+</div>
 <style>
-  .postlist { list-style: none; padding: 0; margin: 0; }
-  .postlist li { display: flex; gap: 1.2rem; padding: 0.9rem 0;
-                 border-bottom: 1px dashed var(--border); }
-  .postlist li > span.meta { flex-shrink: 0; padding-top: 0.15rem; }
-  .postlist p { margin: 0.2rem 0 0.4rem; }
+  article { padding: 1.6rem 0; border-bottom: 1px solid var(--border); }
+  article:first-child { padding-top: 0.4rem; }
+  .meta { margin: 0; }
+  h2 { margin: 0.25rem 0 0.5rem; font-size: 1.6rem; overflow-wrap: anywhere; }
+  h2 a { color: var(--text); }
+  h2 a:hover { color: var(--accent); text-decoration: none; }
+  .excerpt { margin: 0 0 0.7rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; margin: 0; }
+  .more { font-family: var(--font-sans); font-size: 0.92rem; }
 </style>

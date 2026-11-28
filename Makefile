@@ -3,7 +3,7 @@ PORT ?= 4321
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install dev build redirects check deploy-local deploy preview serve clean
+.PHONY: help install dev build redirects check deploy-local deploy preview serve clean exams exam-keys exam-figures
 
 help:
 	@printf '%s\n' 'Targets:'
@@ -13,6 +13,9 @@ help:
 	@printf '  %-14s %s\n' 'check' 'Build and verify internal links'
 	@printf '  %-14s %s\n' 'deploy-local' 'Build, check, and serve production site locally'
 	@printf '  %-14s %s\n' 'clean' 'Remove generated Astro output'
+	@printf '  %-14s %s\n' 'exams' 'Build student exam PDFs into public/assets/exams'
+	@printf '  %-14s %s\n' 'exam-keys' 'Build answer-key PDFs into exams/keys (private)'
+	@printf '  %-14s %s\n' 'exam-figures' 'Regenerate exam figures (python3, matplotlib)'
 	@printf '%s\n' ''
 	@printf '%s\n' 'Examples:'
 	@printf '  %s\n' 'make deploy-local'
@@ -46,3 +49,15 @@ serve: deploy-local
 
 clean:
 	rm -rf dist .astro
+
+EXAMS := neutral-atom-qc modern-amo-ii hts-theory scientific-computing
+
+exams:
+	@for e in $(EXAMS); do typst compile --root exams exams/$$e.typ public/assets/exams/$$e.pdf && echo "built $$e"; done
+
+exam-keys:
+	@for e in $(EXAMS); do typst compile --root exams --input keys=true exams/$$e.typ exams/keys/$$e-key.pdf && echo "key $$e"; done
+
+exam-figures:
+	python3 exams/fig/make_figures.py
+	python3 exams/fig/make_scicomp_figures.py

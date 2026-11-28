@@ -1,27 +1,28 @@
-/* The entire design system. Terminal aesthetic: dark, mono chrome, phosphor accent. */
+/* Design tokens. Editorial and calm: paper background, ink text, one warm accent. */
 :root {
-  /* palette */
-  --bg: #0d1117;
-  --bg-raised: #161b22;
-  --text: #e6edf3;
-  --muted: #8b949e;
-  --border: #30363d;
-  --accent: #7ee787;        /* phosphor green — links, prompts, highlights */
-  --accent-dim: #2ea043;    /* hover/borders of accent elements */
-  /* Julia dot colors — tag accents only, use sparingly */
-  --julia-purple: #9558b2;
-  --julia-green: #389826;
-  --julia-red: #cb3c33;
-  --julia-blue: #4063d8;
-  /* type */
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans',
+  --bg: #fbfaf7;
+  --bg-raised: #f2f0ea;
+  --text: #1d2433;
+  --muted: #646b78;
+  --border: #e2ded4;
+  --accent: #1f5c8b;        /* links */
+  --accent-dim: #9db8cf;    /* link underlines */
+  --mark: #b4432f;          /* the logo's eye; used sparingly */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
+                'Songti SC', 'Noto Serif CJK SC', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans',
                'PingFang SC', 'Microsoft YaHei', sans-serif;
-  /* layout */
-  --measure: 44rem;         /* reading width */
-  --wide: 62rem;            /* page width */
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure: 42rem;         /* reading width */
+  --wide: 68rem;            /* page width */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171c; --bg-raised: #1d2027; --text: #e8e6e1; --muted: #9aa0ab;
+    --border: #2c3039; --accent: #8cb8de; --accent-dim: #3d5a75; --mark: #e0715c;
+  }
 }
 @media print {
-  :root { --bg: #ffffff; --bg-raised: #f6f8fa; --text: #1f2328;
-          --muted: #57606a; --border: #d0d7de; --accent: #1a7f37; --accent-dim: #1a7f37; }
+  :root { --bg: #fff; --bg-raised: #f6f6f6; --text: #000; --muted: #555; --border: #ccc;
+          --accent: #000; --accent-dim: #999; }
 }

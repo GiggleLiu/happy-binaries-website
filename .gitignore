@@ -7,3 +7,7 @@ dist/
 .astro/
 Manifest.toml
 __site/
+
+# exam answer keys stay private (exams/README.md)
+exams/keys/
+__pycache__/

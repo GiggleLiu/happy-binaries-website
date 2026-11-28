@@ -5,8 +5,8 @@ import { sortedIndexPosts, postUrl } from '../lib/blog';
 export async function GET(context) {
   const posts = sortedIndexPosts(await getCollection('blog'));
   return rss({
-    title: 'Jin-Guo Liu Group',
-    description: 'Quantum computation, tensor networks, and open-source scientific computing at HKUST(GZ).',
+    title: 'It from Computing',
+    description: 'Blog of It from Computing, a research group at HKUST(Guangzhou): quantum computation, tensor networks, and open-source scientific computing.',
     site: context.site,
     items: posts.map((p) => ({
       title: p.data.title,

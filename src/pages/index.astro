@@ -3,67 +3,69 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getCollection } from 'astro:content';
 import { sortedIndexPosts } from '../lib/blog';
-import software from '../data/software.yaml';
-const latest = sortedIndexPosts(await getCollection('blog')).slice(0, 3);
+const posts = sortedIndexPosts(await getCollection('blog'));
 ---
-<Base title="Jin-Guo Liu Group — quantum computation ∩ scientific computing">
-  <section class="hero">
-    <h1>Jin-Guo Liu Group <span class="meta">@ HKUST(Guangzhou)</span></h1>
-    <p class="tagline">(Computation ∩ Physics ∩ Coding) \ Boring study</p>
-    <p>
-      We study quantum computation, tensor networks, and computational
-      complexity — and we build the open-source tools to match. Research here is
-      AI-native: humans and AI agents develop, test, and document our software together.
-    </p>
-    <p>
-      <a class="btn" href="/research/">Research →</a>
-      <a class="btn" href="/join/">Join us →</a>
-    </p>
-  </section>
+<Base>
+  <div class="home">
+    <section class="feed" aria-label="Posts">
+      <PostList posts={posts} />
+    </section>
 
-  <section class="section">
-    <h2>Live coding, every Friday</h2>
-    <p>
-      Jin-Guo live-codes every Friday at 20:00 (GMT+8) — open to everyone.
-      <a href="https://calendar.app.google/SnTMJ6dvurMCVXhi9">Add to calendar →</a>
-    </p>
-  </section>
+    <aside>
+      <section>
+        <h3>About</h3>
+        <p>
+          <em>It from Computing</em> is a research group at HKUST(Guangzhou).
+          We study quantum computation, tensor networks, and computational complexity,
+          and we build the open-source tools to match.
+          Research here is AI-native: people and agents develop, test, and document software together.
+        </p>
+        <p class="meta"><a href="/research/">Research</a> · <a href="/people/">People</a> · <a href="/join/">Join us</a></p>
+      </section>
 
-  <section class="section">
-    <h2>Software</h2>
-    <p class="meta">
-      {(software as any[]).slice(0, 5).map((s, i) =>
-        <>{i > 0 && ' · '}<a href={s.repo}>{s.name}</a></>)}
-      &nbsp;<a href="/research/">more →</a>
-    </p>
-  </section>
+      <section>
+        <h3>Live coding</h3>
+        <p>Every Friday at 20:00 (GMT+8), open to everyone.
+          <a href="https://calendar.app.google/SnTMJ6dvurMCVXhi9">Add to calendar</a>.</p>
+      </section>
 
-  <section class="section">
-    <h2>Recent posts</h2>
-    <PostList posts={latest} />
-    <p><a href="/blog/">All posts →</a></p>
-  </section>
+      <section>
+        <h3>Grill me</h3>
+        <p>Closed-book exams to test your understanding before joining a project.
+          <a href="/grill-me/">Try one</a>.</p>
+      </section>
 
-  <section class="section">
-    <h2>Contact</h2>
-    <p>
-      <a href="mailto:jinguoliu@hkust-gz.edu.cn">jinguoliu@hkust-gz.edu.cn</a><br />
-      <a href="https://amat.hkust-gz.edu.cn/">Advanced Materials Thrust</a>, Function Hub,
-      <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a><br />
-      Discussion happens on <a href="http://zulip.hkust-gz.edu.cn/">HKUST-GZ Zulip</a> —
-      email for an invitation.
-    </p>
-    <figure>
-      <a href="/assets/group.jpg"><img src="/assets/group.jpg" alt="Jin-Guo Liu research group at HKUST(GZ)"
-        width="1600" height="977" loading="lazy" decoding="async" /></a>
-      <figcaption class="meta">The group at HKUST(GZ), 2024</figcaption>
-    </figure>
-  </section>
+      <section>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://scfp.jinguo-group.science/"><em>Scientific Computing for Physicists</em></a>, our book</li>
+          <li><a href="https://www.zhihu.com/people/leo-31-42">Zhihu</a> (in Chinese)</li>
+          <li><a href="https://br0kensmi1e.github.io/">Longli Zheng</a>'s blog</li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+        </ul>
+      </section>
+
+      <figure>
+        <a href="/assets/group.jpg"><img src="/assets/group.jpg" alt="The group at HKUST(GZ)"
+          width="1600" height="977" loading="lazy" decoding="async" /></a>
+        <figcaption class="meta">The group, 2024</figcaption>
+      </figure>
+    </aside>
+  </div>
 </Base>
 <style>
-  .hero h1 { margin: 1rem 0 0.6rem; }
-  .tagline { font-family: var(--font-mono); color: var(--accent); font-size: 1.05rem; }
-  .hero .btn { margin-right: 0.6rem; }
-  figure { margin: 1rem 0 0; }
-  figure img { border: 1px solid var(--border); border-radius: 6px; }
+  .home { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3.5rem; }
+  .feed { max-width: var(--measure); }
+  aside { font-size: 0.98rem; }
+  aside section { padding-bottom: 1rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+  aside h3 { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+             text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+  aside p { margin: 0 0 0.5rem; }
+  aside ul { margin: 0; padding-left: 1.1rem; }
+  figure { margin: 0; }
+  figure img { border-radius: 6px; }
+  @media (max-width: 900px) {
+    .home { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    aside { border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  }
 </style>

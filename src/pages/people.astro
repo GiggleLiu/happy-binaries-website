@@ -8,7 +8,7 @@ const groups: [string, string][] = [
   ['ra', 'Research Assistants'], ['alumni', 'Alumni'],
 ];
 ---
-<Base title="People — Jin-Guo Liu Group">
+<Base title="People">
   <h1>People</h1>
   {groups.map(([role, label]) => {
     const members = (people as any[]).filter((p) => p.role === role);

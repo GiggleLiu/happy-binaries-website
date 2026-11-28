@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 const interests = ['quantum information', 'computational complexity', 'tensor networks',
                    'Julia programming', 'quantum simulation', 'quantum error correction'];
 ---
-<Base title="About — Jin-Guo Liu" description="Jin-Guo Liu, computational physicist at HKUST(Guangzhou).">
+<Base title="About" description="About It from Computing and its PI, Jin-Guo Liu, at HKUST(Guangzhou).">
   <div class="who">
     <img src="/assets/avatars/jinguoliu.png" alt="Jin-Guo Liu" width="130" height="130" />
     <div>
@@ -21,6 +21,21 @@ const interests = ['quantum information', 'computational complexity', 'tensor ne
     <a href="https://github.com/QuantumBFS/Yao.jl">Yao.jl</a>.
   </p>
   <p>{interests.map((t) => <span class="tag">{t}</span>)}</p>
+
+  <section class="section">
+    <h2>The group</h2>
+    <p>
+      <em>It from Computing</em> takes its name from John Wheeler's "it from bit": the idea that
+      physical reality is, at bottom, information. We work from the other side. We use computation to
+      understand physical systems, and physics to understand what computation can do. The logo is
+      Wheeler's sketch of a universe that looks back at its own beginning.
+    </p>
+    <p>
+      <a href="https://amat.hkust-gz.edu.cn/">Advanced Materials Thrust</a>, Function Hub,
+      <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>.
+      Discussion happens on <a href="http://zulip.hkust-gz.edu.cn/">HKUST-GZ Zulip</a>; email for an invitation.
+    </p>
+  </section>
 
   <section class="section">
     <h2>Links</h2>

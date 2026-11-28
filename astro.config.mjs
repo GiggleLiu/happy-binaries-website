@@ -12,13 +12,14 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
-    shikiConfig: { theme: 'github-dark-default' },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-default' } },
   },
   redirects: {
     // /People→/people and /Research→/research live in scripts/ci-case-redirects.mjs:
     // on a case-insensitive filesystem (macOS dev machines) their stubs would
     // overwrite the real pages in dist/. CI (Linux) writes them post-build.
-    '/Blogs': '/blog',
+    '/Blogs': '/',
+    '/blog': '/',
     '/PhdProgram': '/join',
     '/Personal': '/about',
     '/training': '/join',
