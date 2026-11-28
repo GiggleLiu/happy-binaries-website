@@ -205,6 +205,11 @@
     repo: https://github.com/xuanzhaogao/booltn
     blurb: Boolean tensor-network contraction for SAT and exact model counting on GPU 1-bit and int8 tensor cores.
     by: Xuanzhao Gao
+  - name: NCTSSoS.jl
+    lang: Julia
+    repo: https://github.com/QuantumSOS/NCTSSoS.jl
+    blurb: 'Noncommutative polynomial optimization: certified bounds on quantum ground-state energies from the moment and sum-of-squares hierarchy.'
+    by: Yu-Sheng Zhao
 - topic: AI and differentiable scientific computing
   blurb: Automatic differentiation and reversible computing through numerical methods, machine learning for quantum matter and compression, and tools for AI-native research.
   papers:
@@ -269,11 +274,6 @@
     lang: Shell
     repo: https://github.com/exAClior/easy-ssh
     blurb: Develop locally with an AI agent and run the code on remote servers over SSH.
-    by: Yu-Sheng Zhao
-  - name: easy-nctssos
-    lang: Julia
-    repo: https://github.com/exAClior/easy-nctssos
-    blurb: An agent skill for NCTSSoS.jl that turns a physics problem into a polynomial-optimization script.
     by: Yu-Sheng Zhao
 - topic: Teaching and typesetting
   blurb: 'How we teach scientific computing, and the open tools we write along the way: a book, tutorials, and Typst packages for figures and slides.'
