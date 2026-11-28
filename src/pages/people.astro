@@ -40,7 +40,7 @@ const alumni = all.filter((p) => p.role === 'alumni');
         {alumni.map((p) => (
           <li>
             <img src={p.avatar} alt="" width="40" height="40" loading="lazy" />
-            <span>{p.name} <span class="hanzi">{p.hanzi}</span>{p.bio && <span class="meta"> · {p.bio}</span>}</span>
+            <span>{p.name} <span class="hanzi">{p.hanzi}</span>{p.degree && <span class="meta"> · {p.degree}</span>}</span>
           </li>
         ))}
       </ul>

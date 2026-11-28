@@ -61,18 +61,6 @@
   links:
     - { label: Email, url: "mailto:qingyunq.physica@gmail.com" }
   tags: [quantum thermodynamics, quantum many-body physics, Rydberg atoms]
-- name: Yu-Qing Rong
-  hanzi: 容雨晴
-  role: phd
-  avatar: /assets/avatars/yuqingrong.png
-  bio: >-
-    B.S. in Physics from Guangzhou University. Joined in 2024, working on
-    isometric PEPS on Rydberg atom arrays: tensor-network variational
-    optimization, compiling isoPEPS to quantum circuits, and designing isoPEPS
-    ansätze for Rydberg platforms.
-  links:
-    - { label: Email, url: "mailto:qqian716@connect.hkust-gz.edu.cn" }
-  tags: [tensor networks, quantum simulation]
 - name: Long-Li Zheng
   hanzi: 郑隆立
   role: phd
@@ -138,6 +126,20 @@
 - name: Yi-Dai Zhang
   hanzi: 张伊代
   role: alumni
+  degree: MPhil
   avatar: /assets/avatars/yidaizhang.jpeg
   links:
     - { label: Email, url: "mailto:yzhang958@connect.hkust-gz.edu.cn" }
+- name: Yu-Qing Rong
+  hanzi: 容雨晴
+  role: alumni
+  degree: MPhil
+  avatar: /assets/avatars/yuqingrong.png
+  bio: >-
+    B.S. in Physics from Guangzhou University. Joined in 2024, working on
+    isometric PEPS on Rydberg atom arrays: tensor-network variational
+    optimization, compiling isoPEPS to quantum circuits, and designing isoPEPS
+    ansätze for Rydberg platforms.
+  links:
+    - { label: Email, url: "mailto:yrong265@connect.hkust-gz.edu.cn" }
+  tags: [tensor networks, quantum simulation]
