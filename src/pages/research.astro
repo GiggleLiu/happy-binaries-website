@@ -1,60 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
-import software from '../data/software.yaml';
 import talks from '../data/talks.yaml';
-import pubs from '../data/publications.yaml';
+import topics from '../data/research.yaml';
 
 const bold = (a: string) => a.replace('Jin-Guo Liu', '<strong>Jin-Guo Liu</strong>');
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const path = (url: string) => url.replace('https://github.com/', '');
+const langColor: Record<string, string> = {
+  Julia: '#9558b2', Rust: '#dea584', Python: '#3572a5', Typst: '#239dad', CUDA: '#3a4e3a', Shell: '#89e051',
+};
 ---
 <Base title="Research">
   <h1>Research</h1>
   <p class="lead">
     We use computation to understand physical systems, and physics to understand what computation can do.
-    Papers are grouped by topic, newest first. The complete list is on
-    <a href="https://scholar.google.com/citations?user=4edw228AAAAJ">Google Scholar</a>.
+    Each topic lists the open-source software we build and the papers that go with it.
+    The complete paper list is on <a href="https://scholar.google.com/citations?user=4edw228AAAAJ">Google Scholar</a>;
+    our code lives in <a href="https://github.com/CodingThrust">CodingThrust</a>,
+    <a href="https://github.com/QuantumBFS">QuantumBFS</a> and <a href="https://github.com/TensorBFS">TensorBFS</a>.
   </p>
 
-  <nav class="toc meta" aria-label="Topics">
-    {(pubs as any[]).map((t, i) => <a href={`#topic-${i}`}>{t.topic}</a>)}
-    <a href="#software">Software</a>
+  <nav class="toc" aria-label="Topics">
+    {(topics as any[]).map((t) => <a href={`#${slug(t.topic)}`}>{t.topic}</a>)}
     <a href="#talks">Talks</a>
   </nav>
 
-  {(pubs as any[]).map((t, i) => (
-    <section class="section" id={`topic-${i}`}>
+  {(topics as any[]).map((t) => (
+    <section class="section topic" id={slug(t.topic)}>
       <h2>{t.topic}</h2>
       <p class="blurb">{t.blurb}</p>
+
+      <h3 class="label">Software</h3>
+      <div class="repos">
+        {t.software.map((s: any) => (
+          <a class="repo" href={s.repo}>
+            <span class="rname">{s.name}</span>
+            <span class="rpath">{path(s.repo)}</span>
+            <span class="rblurb">{s.blurb}</span>
+            <span class="rfoot">
+              {s.lang.split(' · ').map((l: string) => (
+                <span class="lang"><span class="dot" style={`background:${langColor[l] ?? '#888'}`}></span>{l}</span>
+              ))}
+              {s.by && <span class="by">{s.by}</span>}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <h3 class="label">Papers</h3>
       <ol class="papers">
         {t.papers.map((p: any) => (
           <li>
-            <a class="title" href={p.url}>{p.title}</a>
+            <a class="ptitle" href={p.url}>{p.title}</a>
             <span class="authors" set:html={bold(p.authors)} />
-            <span class="venue meta">{p.venue.startsWith('arXiv') ? `${p.venue} (${p.year})` : p.venue}</span>
+            <span class="venue">{p.venue.startsWith('arXiv') ? `${p.venue} (${p.year})` : p.venue}</span>
           </li>
         ))}
       </ol>
     </section>
   ))}
-
-  <section class="section" id="software">
-    <h2>Open-source software</h2>
-    <p class="blurb">Research here ships as open-source code. Group organizations:
-      <a href="https://github.com/CodingThrust">CodingThrust</a>,
-      <a href="https://github.com/QuantumBFS">QuantumBFS</a>,
-      <a href="https://github.com/TensorBFS">TensorBFS</a>.</p>
-    <div class="sw">
-      {(software as any[]).map((g) => (
-        <div class="swgroup">
-          <h3>{g.group}</h3>
-          <ul>
-            {g.items.map((s: any) => (
-              <li><a class="swname" href={s.repo}>{s.name}</a>{s.by && <span class="meta"> · {s.by}</span>}<br /><span class="swblurb">{s.blurb}</span></li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </section>
 
   <section class="section" id="talks">
     <h2>Selected talks</h2>
@@ -75,22 +79,33 @@ const bold = (a: string) => a.replace('Jin-Guo Liu', '<strong>Jin-Guo Liu</stron
   </section>
 </Base>
 <style>
-  .lead { max-width: var(--measure); }
-  .toc { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 1.2rem 0 0; }
-  .blurb { max-width: var(--measure); color: var(--muted); }
-  .papers { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 52rem; }
-  .papers li { display: flex; flex-direction: column; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
-  .papers li:last-child { border-bottom: 0; }
-  .papers a.title { color: var(--text); font-weight: 600; line-height: 1.4; text-decoration: none; }
-  .papers a.title:hover { color: var(--accent); }
+  .lead, .blurb { max-width: var(--measure); }
+  .blurb { color: var(--muted); margin-bottom: 0.4rem; }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; margin: 1.3rem 0 0; font-family: var(--font-sans); font-size: 0.86rem; }
+  .toc a { color: var(--text); background: var(--bg-raised); border-radius: 999px; padding: 0.2rem 0.75rem; }
+  .toc a:hover { color: var(--accent); text-decoration: none; }
+  .label { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.09em;
+           text-transform: uppercase; color: var(--muted); margin: 1.6rem 0 0.7rem; }
+
+  .repos { display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); gap: 0.85rem; }
+  a.repo { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.95rem 1.05rem; border: 1px solid var(--border);
+           border-radius: 10px; background: var(--bg); color: var(--text); text-decoration: none;
+           transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+  a.repo:hover { border-color: var(--accent-dim); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.06); text-decoration: none; }
+  .rname { font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+  .rpath { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+  .rblurb { font-size: 0.93rem; line-height: 1.5; color: var(--text); margin-top: 0.15rem; flex: 1; }
+  .rfoot { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; align-items: center; margin-top: 0.45rem;
+           font-family: var(--font-sans); font-size: 0.78rem; color: var(--muted); }
+  .lang { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .dot { width: 0.62rem; height: 0.62rem; border-radius: 50%; display: inline-block; }
+  .by { margin-left: auto; background: var(--bg-raised); border-radius: 999px; padding: 0.05rem 0.6rem; color: var(--text); }
+
+  .papers { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
+  .papers li { display: flex; flex-direction: column; padding: 0.6rem 0 0.6rem 0.9rem; border-left: 2px solid var(--border); margin-bottom: 0.35rem; }
+  .papers li:hover { border-left-color: var(--mark); }
+  .papers a.ptitle { color: var(--text); font-weight: 600; line-height: 1.4; text-decoration: none; }
+  .papers a.ptitle:hover { color: var(--accent); }
   .authors { font-size: 0.95rem; }
-  .venue { font-style: italic; }
-  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 0.5rem 2.5rem; margin-top: 1rem; }
-  .swgroup h3 { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
-                text-transform: uppercase; color: var(--muted); margin: 1rem 0 0.4rem; }
-  .swgroup ul { list-style: none; padding: 0; margin: 0; }
-  .swgroup li { padding: 0.35rem 0; }
-  .swgroup a.swname { color: var(--text); font-weight: 600; text-decoration: none; }
-  .swgroup a.swname:hover { color: var(--accent); }
-  .swblurb { font-size: 0.95rem; color: var(--muted); }
+  .venue { font-family: var(--font-sans); font-size: 0.82rem; font-style: italic; color: var(--muted); }
 </style>

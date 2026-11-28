@@ -1,0 +1,314 @@
+# Research topics for /research: blurb, software (cards) and papers (list), newest first.
+# Papers: arXiv and Semantic Scholar (author 9184128), checked 2026-11-28. Full list: Google Scholar.
+- topic: Tensor networks
+  blurb: 'Contraction-order optimization and generic tensor networks: one framework for counting and optimizing over solution spaces, probabilistic inference, and quantum-circuit simulation.'
+  papers:
+  - title: Branch-and-Bound Tensor Networks for Exact Ground-State Characterization
+    authors: Yijia Wang, Xuanzhao Gao, Pan Zhang, Feng Pan, Jin-Guo Liu
+    venue: arXiv:2602.05470
+    year: 2026
+    url: https://arxiv.org/abs/2602.05470
+  - title: 'OMEinsumContractionOrders: A Julia package for tensor network contraction order optimization'
+    authors: Jin-Guo Liu, Xuanzhao Gao, Richard Samuelson
+    venue: J. Open Source Softw. 11 (2026)
+    year: 2026
+    url: https://github.com/TensorBFS/OMEinsumContractionOrders.jl
+  - title: 'Realified tensor networks: quantum circuit simulation on real-valued matrix accelerators'
+    authors: Yusheng Zhao, Xiwei Pan, Enji Xiong, Chengkai Zhu, Jin-Guo Liu
+    venue: arXiv:2608.03987
+    year: 2026
+    url: https://arxiv.org/abs/2608.03987
+  - title: Sampling isometric tensor network states with monitored quantum circuits
+    authors: Yuqing Rong, Huan-Hai Zhou, Guo-Yi Zhu, Jin-Guo Liu
+    venue: arXiv:2608.18511
+    year: 2026
+    url: https://arxiv.org/abs/2608.18511
+  - title: Programming guide for solving constraint satisfaction problems with tensor networks
+    authors: Xuanzhao Gao, Xiaofeng Li, Jin-Guo Liu
+    venue: Chin. Phys. B 34 (2025)
+    year: 2024
+    url: https://arxiv.org/abs/2501.00227
+  - title: Probabilistic Inference in the Era of Tensor Networks and Differential Programming
+    authors: Martin Roa-Villescas, Xuanzhao Gao, Sander Stuijk, Henk Corporaal, Jin-Guo Liu
+    venue: Phys. Rev. Research 6, 033261 (2024)
+    year: 2024
+    url: https://doi.org/10.1103/PhysRevResearch.6.033261
+  - title: 'TensorInference: A Julia package for tensor-based probabilistic inference'
+    authors: Martin Roa-Villescas, Jin-Guo Liu
+    venue: J. Open Source Softw. 8 (2023)
+    year: 2023
+    url: https://github.com/TensorBFS/TensorInference.jl
+  - title: Computing solution space properties of combinatorial optimization problems via generic tensor networks
+    authors: Jin-Guo Liu, Xun Gao, Madelyn Cain, Mikhail D. Lukin, Sheng-Tao Wang
+    venue: SIAM J. Sci. Comput. 45 (2023)
+    year: 2022
+    url: https://doi.org/10.1137/22M1501787
+  - title: Tropical Tensor Network for Ground States of Spin Glasses
+    authors: Jin-Guo Liu, Lei Wang, Pan Zhang
+    venue: Phys. Rev. Lett. 126, 090506 (2021)
+    year: 2020
+    url: https://doi.org/10.1103/PhysRevLett.126.090506
+  - title: Differentiable Programming Tensor Networks
+    authors: Hai-Jun Liao, Jin-Guo Liu, Lei Wang, Tao Xiang
+    venue: Phys. Rev. X 9, 031041 (2019)
+    year: 2019
+    url: https://doi.org/10.1103/PhysRevX.9.031041
+  software:
+  - name: OMEinsum.jl
+    lang: Julia
+    repo: https://github.com/under-Peter/OMEinsum.jl
+    blurb: Einstein-summation engine, the backbone of our tensor-network stack.
+  - name: OMEinsumContractionOrders.jl / omeco
+    lang: Julia · Rust
+    repo: https://github.com/TensorBFS/OMEinsumContractionOrders.jl
+    blurb: Contraction-order optimizers for tensor networks, in Julia and in Rust (omeco).
+  - name: GenericTensorNetworks.jl
+    lang: Julia
+    repo: https://github.com/QuEraComputing/GenericTensorNetworks.jl
+    blurb: Solution-space properties of combinatorial optimization problems via generic tensor networks.
+  - name: TensorInference.jl
+    lang: Julia
+    repo: https://github.com/TensorBFS/TensorInference.jl
+    blurb: Exact probabilistic inference on graphical models by tensor-network contraction.
+  - name: TropicalGEMM.jl / tropical-gemm
+    lang: Julia · Rust
+    repo: https://github.com/TensorBFS/TropicalGEMM.jl
+    blurb: Fast tropical matrix multiplication on CPU and GPU, for ground states and optimization.
+- topic: Neutral atoms, quantum computing and error correction
+  blurb: Gates, compilation and error correction for neutral-atom (Rydberg) hardware, quantum simulation software, and the limits of quantum operations.
+  papers:
+  - title: Certifying the Rydberg-exposure limit of a globally driven controlled-Z gate
+    authors: Yusheng Zhao, Han Wang, Mingrui Jing, Zhongyi Ni, …, Jin-Guo Liu, et al.
+    venue: arXiv:2611.07388
+    year: 2026
+    url: https://arxiv.org/abs/2611.07388
+  - title: An exchange-assisted entangling gate between 87Rb and 171Yb Rydberg atoms
+    authors: Han Wang, Erdong Huang, Mingrui Jing, Hongshun Yao, Xin Wang, Jin-Guo Liu
+    venue: arXiv:2609.11730
+    year: 2026
+    url: https://arxiv.org/abs/2609.11730
+  - title: Quantum Compiler Design for Fault-Tolerant Quantum Computing
+    authors: Chenghong Zhu, Jiahan Chen, Keming He, Hongshun Yao, …, Jin-Guo Liu, et al.
+    venue: arXiv:2609.17465
+    year: 2026
+    url: https://arxiv.org/abs/2609.17465
+  - title: Decoupling 2D translation-invariant topological CSS codes
+    authors: Yifei Wang, Zhongyi Ni, Mingxin He, Jin-Guo Liu, Yingfei Gu
+    venue: arXiv:2608.09915
+    year: 2026
+    url: https://arxiv.org/abs/2608.09915
+  - title: Measurement-Free Toric-Code Memory in Array Globally Controlled Rydberg Array
+    authors: Han Wang, Yusheng Zhao, Xiuhao Deng, Jin-Guo Liu
+    venue: arXiv:2606.12030
+    year: 2026
+    url: https://arxiv.org/abs/2606.12030
+  - title: Phase-Stable Hologram Updates for Large-Scale Neutral-Atom Array Reconfiguration
+    authors: Erdong Huang, Jiayi Huang, Hongshun Yao, Xin Wang, Jin-Guo Liu
+    venue: arXiv:2604.04600
+    year: 2026
+    url: https://arxiv.org/abs/2604.04600
+  - title: Ergotropy of quantum many-body scars
+    authors: Zhaohui Zhi, Qingyun Qian, Jin-Guo Liu, Guo-Yi Zhu
+    venue: arXiv:2512.19801
+    year: 2025
+    url: https://arxiv.org/abs/2512.19801
+  - title: No-Go Theorems for Universal Quantum State Purification via Classically Simulable Operations
+    authors: Keming He, Chengkai Zhu, Hongshun Yao, Jin-Guo Liu, Yinan Li, Xin Wang
+    venue: Phys. Rev. Lett. 136 (2026)
+    year: 2025
+    url: https://arxiv.org/abs/2504.10516
+  - title: Universal quantum computing with a single arbitrary gate
+    authors: Zhong-Yi Ni, Yu-Sheng Zhao, Jin-Guo Liu
+    venue: arXiv:2409.20025
+    year: 2024
+    url: https://arxiv.org/abs/2409.20025
+  - title: CIM-Based Parallel Fully FFNN Surface Code High-Level Decoder for Quantum Error Correction
+    authors: Hao Wang, Erjia Xiao, Wenbo Mu, Songhuan He, …, Jin-Guo Liu, et al.
+    venue: DATE 2025
+    year: 2024
+    url: https://doi.org/10.23919/DATE64628.2025.10993142
+  - title: 'Yao.jl: Extensible, Efficient Framework for Quantum Algorithm Design'
+    authors: Xiu-Zhe Luo, Jin-Guo Liu, Pan Zhang, Lei Wang
+    venue: Quantum 4, 341 (2020)
+    year: 2019
+    url: https://doi.org/10.22331/q-2020-10-11-341
+  software:
+  - name: Yao.jl
+    lang: Julia
+    repo: https://github.com/QuantumBFS/Yao.jl
+    blurb: Extensible, efficient framework for quantum algorithm design, one of the fastest quantum circuit simulators.
+  - name: RustQEC (rstim)
+    lang: Rust
+    repo: https://github.com/nzy1997/rust-qec
+    blurb: Rust workspace for quantum error correction, built around rstim, a Stim-like circuit simulator and CLI, with code construction, decoders and documented benchmarks.
+    by: Zhong-Yi Ni
+  - name: TensorQEC.jl
+    lang: Julia
+    repo: https://github.com/nzy1997/TensorQEC.jl
+    blurb: Tensor networks for decoding and simulating quantum error-correcting codes.
+    by: Zhong-Yi Ni
+- topic: 'Hard problems: reductions and optimization'
+  blurb: 'How hard problems map onto one another and onto physical devices: problem reductions, Rydberg-array encodings, branching algorithms with provable complexity, and quantum and Ising-machine optimization.'
+  papers:
+  - title: 'Problem Reductions at Scale: Agentic Integration of Computationally Hard Problems'
+    authors: Xi-Wei Pan, Shi-Wen An, Jin-Guo Liu
+    venue: arXiv:2604.11535
+    year: 2026
+    url: https://arxiv.org/abs/2604.11535
+  - title: Block Coordinate Descent for Dynamic Portfolio Optimization on Finite-Precision Coherent Ising Machines
+    authors: Keming He, Yuehan Zhang, Hongshun Yao, Jin-Guo Liu, Xin Wang
+    venue: arXiv:2603.23200
+    year: 2026
+    url: https://arxiv.org/abs/2603.23200
+  - title: Encoding computationally hard problems in triangular Rydberg atom arrays
+    authors: Xi-Wei Pan, Huan-Hai Zhou, Yi-Ming Lu, Jin-Guo Liu
+    venue: arXiv:2510.25249
+    year: 2025
+    url: https://arxiv.org/abs/2510.25249
+  - title: Automated Discovery of Branching Rules with Optimal Complexity for the Maximum Independent Set Problem
+    authors: Xuan-Zhao Gao, Yi-Jia Wang, Pan Zhang, Jin-Guo Liu
+    venue: arXiv:2412.07685
+    year: 2024
+    url: https://arxiv.org/abs/2412.07685
+  - title: Quantum speedup for combinatorial optimization with flat energy landscapes
+    authors: Madelyn Cain, Sambuddha Chattopadhyay, Jin-Guo Liu, Rhine Samajdar, Hannes Pichler, Mikhail D. Lukin
+    venue: arXiv:2306.13123
+    year: 2023
+    url: https://arxiv.org/abs/2306.13123
+  - title: Quantum optimization with arbitrary connectivity using Rydberg atom arrays
+    authors: Minh-Thi Nguyen, Jin-Guo Liu, Jonathan Wurtz, Mikhail D. Lukin, Sheng-Tao Wang, Hannes Pichler
+    venue: PRX Quantum 4, 010316 (2023)
+    year: 2022
+    url: https://doi.org/10.1103/PRXQuantum.4.010316
+  - title: Quantum Optimization of Maximum Independent Set using Rydberg Atom Arrays
+    authors: Sepehr Ebadi, Alexander Keesling, Madelyn Cain, Tout T. Wang, …, Jin-Guo Liu, et al.
+    venue: Science 376, 1209 (2022)
+    year: 2022
+    url: https://doi.org/10.1126/science.abo6587
+  software:
+  - name: problem-reductions
+    lang: Rust
+    repo: https://github.com/CodingThrust/problem-reductions
+    blurb: Command-line tool and library for computationally hard problems and the reductions between them.
+  - name: OptimalBranching.jl
+    lang: Julia · Rust
+    repo: https://github.com/OptimalBranching/OptimalBranching.jl
+    blurb: Automated discovery of branching rules with optimal complexity for branch-and-bound algorithms.
+    by: Xuanzhao Gao
+  - name: TensorBranching.jl
+    lang: Julia
+    repo: https://github.com/xuanzhaogao/TensorBranching.jl
+    blurb: Branching combined with tensor networks for exact ground states of combinatorial optimization problems.
+    by: Xuanzhao Gao
+  - name: booltn
+    lang: Python · CUDA
+    repo: https://github.com/xuanzhaogao/booltn
+    blurb: Boolean tensor-network contraction for SAT and exact model counting on GPU 1-bit and int8 tensor cores.
+    by: Xuanzhao Gao
+- topic: AI and differentiable scientific computing
+  blurb: Automatic differentiation and reversible computing through numerical methods, machine learning for quantum matter and compression, and tools for AI-native research.
+  papers:
+  - title: Learning Quantum Matter through Attention in Complex Space
+    authors: Mingrui Jing, Erdong Huang, Jizhe Lai, Enji Xiong, Jin-Guo Liu, Xin Wang
+    venue: arXiv:2609.11792
+    year: 2026
+    url: https://arxiv.org/abs/2609.11792
+  - title: 'Per-Matrix Optimality Is Not Enough: Three-Level Optimization for Low-Rank LLM Compression'
+    authors: Huicheng Zhang, Xiyao Feng, Ze-Tong Li, Chengkai Zhu, …, Jin-Guo Liu, et al.
+    venue: arXiv:2609.15838
+    year: 2026
+    url: https://arxiv.org/abs/2609.15838
+  - title: Fast Trainable Multilinear Bases for Image Compression
+    authors: Shiwen An, Zhongyi Ni, Huanhai Zhou, Jin-Guo Liu
+    venue: arXiv:2608.00053
+    year: 2026
+    url: https://arxiv.org/abs/2608.00053
+  - title: Differentiate Everything with a Reversible Embeded Domain-Specific Language
+    authors: Jin-Guo Liu, Taine Zhao
+    venue: arXiv:2003.04617
+    year: 2020
+    url: https://arxiv.org/abs/2003.04617
+  - title: Automatic differentiation of dominant eigensolver and its applications in quantum physics
+    authors: Hao Xie, Jin-Guo Liu, Lei Wang
+    venue: Phys. Rev. B 101, 245139 (2020)
+    year: 2020
+    url: https://doi.org/10.1103/PhysRevB.101.245139
+  - title: Solving Quantum Statistical Mechanics with Variational Autoregressive Networks and Quantum Circuits
+    authors: Jin-Guo Liu, Liang Mao, Pan Zhang, Lei Wang
+    venue: 'Mach. Learn.: Sci. Technol. 2 (2021)'
+    year: 2019
+    url: https://arxiv.org/abs/1912.11381
+  - title: Variational Quantum Eigensolver with Fewer Qubits
+    authors: Jin-Guo Liu, Yi-Hong Zhang, Yuan Wan, Lei Wang
+    venue: Phys. Rev. Research 1, 023025 (2019)
+    year: 2019
+    url: https://doi.org/10.1103/PhysRevResearch.1.023025
+  - title: Differentiable Learning of Quantum Circuit Born Machine
+    authors: Jin-Guo Liu, Lei Wang
+    venue: Phys. Rev. A 98, 062324 (2018)
+    year: 2018
+    url: https://doi.org/10.1103/PhysRevA.98.062324
+  software:
+  - name: NiLang.jl
+    lang: Julia
+    repo: https://github.com/GiggleLiu/NiLang.jl
+    blurb: A reversible embedded language whose programs can be differentiated by running them backwards.
+  - name: sci-brain
+    lang: Python
+    repo: https://github.com/QuantumBFS/sci-brain
+    blurb: Agent skills for brainstorming, surveying and writing like a senior research scientist.
+  - name: cryochamber
+    lang: Rust
+    repo: https://github.com/GiggleLiu/cryochamber
+    blurb: Hibernation and scheduling for AI agents that work on long-running tasks.
+  - name: agentic-tests
+    lang: Shell
+    repo: https://github.com/GiggleLiu/agentic-tests
+    blurb: Test skills and project features with simulated users.
+  - name: easy-ssh
+    lang: Shell
+    repo: https://github.com/exAClior/easy-ssh
+    blurb: Develop locally with an AI agent and run the code on remote servers over SSH.
+    by: Yu-Sheng Zhao
+  - name: easy-nctssos
+    lang: Julia
+    repo: https://github.com/exAClior/easy-nctssos
+    blurb: An agent skill for NCTSSoS.jl that turns a physics problem into a polynomial-optimization script.
+    by: Yu-Sheng Zhao
+- topic: Teaching and typesetting
+  blurb: 'How we teach scientific computing, and the open tools we write along the way: a book, tutorials, and Typst packages for figures and slides.'
+  papers:
+  - title: 'Test-Driven, AI-Assisted Learning: Replacing Lectures with Weekly Closed-Book Tests'
+    authors: Jin-Guo Liu, Shang-Qi Lu, Xin-Ran Shi, Long-Li Zheng, Wei Wang
+    venue: arXiv:2606.23315
+    year: 2026
+    url: https://arxiv.org/abs/2606.23315
+  software:
+  - name: Scientific Computing for Physicists
+    lang: Typst
+    repo: https://github.com/GiggleLiu/SCFP
+    blurb: Our book on modern scientific computing, with runnable demos in ScientificComputingDemos.
+  - name: tutorial-tensornetwork
+    lang: Typst
+    repo: https://github.com/GiggleLiu/tutorial-tensornetwork
+    blurb: Simulating quantum circuits and quantum error correction with tensor networks.
+  - name: chalks
+    lang: Typst
+    repo: https://github.com/GiggleLiu/chalks
+    blurb: Hand-drawn pencil and chalk figures for Typst.
+  - name: sci-brain-slides
+    lang: Typst
+    repo: https://github.com/GiggleLiu/sci-brain-slides
+    blurb: Scientific presentation templates for Typst, with five themes and reusable layouts.
+  - name: pixel-family
+    lang: Typst
+    repo: https://github.com/GiggleLiu/pixel-family
+    blurb: Pixel-art characters for Typst, used inline like text.
+  - name: ptable-amat
+    lang: Typst
+    repo: https://github.com/GiggleLiu/ptable-amat
+    blurb: Periodic tables of the elements, rendered in Typst.
+  - name: fast-layout
+    lang: Rust
+    repo: https://github.com/GiggleLiu/fast-layout
+    blurb: Fast graph layouts for Typst live previews, powered by Rust and WebAssembly.
