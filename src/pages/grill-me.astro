@@ -35,8 +35,8 @@ const tests = [
     ],
   },
   {
-    title: 'Modern Scientific Computing',
-    pdf: '/assets/exams/scientific-computing.pdf',
+    title: 'Scientific Computing I: Algorithms',
+    pdf: '/assets/exams/scientific-computing-algorithms.pdf',
     topics: 'Molecular dynamics and automatic differentiation, Monte Carlo sampling and honest error bars, energy-based models and flow matching, tensor networks for inference and compression, reductions of hard problems and exact optimization by branch and bound.',
     refs: [
       'J.-G. Liu, <a href="https://scfp.jinguo-group.science/"><em>Scientific Computing for Physicists</em></a> (our group\'s book).',
@@ -46,14 +46,50 @@ const tests = [
       'C. Moore and S. Mertens, <em>The Nature of Computation</em> (Oxford University Press, 2011).',
     ],
   },
+  {
+    title: 'Scientific Computing II: Engineering',
+    pdf: '/assets/exams/scientific-computing-engineering.pdf',
+    topics: 'Agentic coding and the harness (context, memory, skills, tests, git and CI), mutation testing and formal proofs in Lean, honest benchmarking and profiling, caches and floating point, GPUs and the roofline model, clusters, Slurm and parallel scaling, JSON, security and the service stack.',
+    refs: [
+      'J.-G. Liu, <a href="https://scfp.jinguo-group.science/"><em>Scientific Computing for Physicists</em></a> (our group\'s book).',
+      'G. Wilson et al., <a href="https://doi.org/10.1371/journal.pbio.1001745">Best practices for scientific computing</a>, PLoS Biol. 12, e1001745 (2014).',
+      'S. Williams, A. Waterman and D. Patterson, <a href="https://doi.org/10.1145/1498765.1498785">Roofline: an insightful visual performance model for multicore architectures</a>, Commun. ACM 52, 65 (2009).',
+      'G. Hager and G. Wellein, <em>Introduction to High Performance Computing for Scientists and Engineers</em> (CRC Press, 2010).',
+      'J. Avigad, K. Buzzard, R. Y. Lewis and P. Massot, <a href="https://leanprover-community.github.io/mathematics_in_lean/"><em>Mathematics in Lean</em></a>.',
+    ],
+  },
+  {
+    title: 'Tensor Networks',
+    pdf: '/assets/exams/tensor-networks.pdf',
+    topics: 'Einsum notation and contraction order, treewidth and slicing, matrix product states, canonical forms, TEBD and DMRG, automatic differentiation of tensor networks, tropical and generic tensor networks, circuits, channels and tensor-network decoding of the surface code, symmetric tensors, fusion trees and anyons.',
+    refs: [
+      'J.-G. Liu, <a href="https://github.com/GiggleLiu/tutorial-tensornetwork">Circuit simulation and quantum error correction with tensor networks</a> (our group\'s lecture note).',
+      'U. Schollwöck, <a href="https://doi.org/10.1016/j.aop.2010.09.012">The density-matrix renormalization group in the age of matrix product states</a>, Ann. Phys. 326, 96 (2011).',
+      'J. I. Cirac, D. Pérez-García, N. Schuch and F. Verstraete, <a href="https://doi.org/10.1103/RevModPhys.93.045003">Matrix product states and projected entangled pair states</a>, Rev. Mod. Phys. 93, 045003 (2021).',
+      'T. Xiang, <em>Density Matrix and Tensor Network Renormalization</em> (Cambridge University Press, 2023).',
+      'H.-J. Liao, J.-G. Liu, L. Wang and T. Xiang, <a href="https://doi.org/10.1103/PhysRevX.9.031041">Differentiable programming tensor networks</a>, Phys. Rev. X 9, 031041 (2019).',
+      'J.-G. Liu, L. Wang and P. Zhang, <a href="https://doi.org/10.1103/PhysRevLett.126.090506">Tropical tensor network for ground states of spin glasses</a>, Phys. Rev. Lett. 126, 090506 (2021).',
+      'J. Haegeman, L. Devos et al., <a href="https://jutho.github.io/TensorKit.jl/stable/">TensorKit.jl documentation</a>: symmetric tensors and fusion categories.',
+    ],
+  },
 ];
 ---
 <Base title="Grill me"
-      description="Exams in atomic physics, quantum optics, high-temperature superconductivity, and scientific computing.">
+      description="Virtual exams for learning: atomic physics, quantum optics, superconductivity, scientific computing and tensor networks.">
   <h1>Grill me</h1>
+  <p>
+    Grill me is a place to learn. We post virtual exams here, one for each field our group works in.
+    Nobody grades them.
+    They exist so that we speak the same language.
+    When one of us says "canonical form", "blockade radius" or "integrated autocorrelation time",
+    the rest of us should know what it means and how to compute it.
+  </p>
   <p>
     Each exam takes about three hours and is worth 100 points:
     true/false questions, fill in the blanks, and five longer problems.
+    Take one closed book.
+    A question that stumps you shows you what to read next, and the reference texts are listed with each exam.
+    If you find a mistake or have a better question, tell us.
   </p>
 
   {tests.map((t) => (

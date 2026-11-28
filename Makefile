@@ -50,7 +50,7 @@ serve: deploy-local
 clean:
 	rm -rf dist .astro
 
-EXAMS := neutral-atom-qc modern-amo-ii hts-theory scientific-computing
+EXAMS := neutral-atom-qc modern-amo-ii hts-theory scientific-computing-algorithms scientific-computing-engineering tensor-networks
 
 exams:
 	@for e in $(EXAMS); do typst compile --root exams exams/$$e.typ public/assets/exams/$$e.pdf && echo "built $$e"; done
@@ -61,3 +61,5 @@ exam-keys:
 exam-figures:
 	python3 exams/fig/make_figures.py
 	python3 exams/fig/make_scicomp_figures.py
+	python3 exams/fig/make_tn_figures.py
+	python3 exams/fig/make_eng_figures.py

@@ -8,10 +8,12 @@ This folder is the single source of truth: the PDFs in `public/assets/exams/` ar
 | `neutral-atom-qc.typ` | Atomic Physics for Neutral-Atom Quantum Computing |
 | `modern-amo-ii.typ` | Modern Atomic and Optical Physics II |
 | `hts-theory.typ` | Theory and Computation of High-Temperature Superconductors |
-| `scientific-computing.typ` | Modern Scientific Computing |
+| `scientific-computing-algorithms.typ` | Scientific Computing I: Algorithms |
+| `scientific-computing-engineering.typ` | Scientific Computing II: Engineering |
+| `tensor-networks.typ` | Tensor Networks |
 
 - `template.typ`: the shared layout (Part I true/false, Part II fill in the blanks, Part III problems).
-- `fig/`: figures, computed by `make_figures.py` and `make_scicomp_figures.py`.
+- `fig/`: figures, computed by `make_figures.py`, `make_scicomp_figures.py`, `make_eng_figures.py` and `make_tn_figures.py`.
   `make_setup_figure.py` draws the Sr source and needs the device geometry from the motcap-rs repo.
 - `keys/`: answer keys, one dictionary per exam keyed by question number. **Git-ignored**, so solutions are never published. Back this folder up privately.
 

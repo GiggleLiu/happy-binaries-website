@@ -1,4 +1,4 @@
-// Modern Scientific Computing (AMAT5315-2026)
+// Scientific Computing I: Algorithms (AMAT5315-2026). Companion: scientific-computing-engineering.typ
 // Key reference: the course website, i.e. the weekly learning sheets in
 // ~/Documents/teaching/AMAT5315-2026/week*/learning-sheet.typ.
 // Scope: weeks 1-3 and 6-12. Week 4 (fluids) is excluded; from week 5 only the
@@ -19,11 +19,11 @@
 // Build: make exams (papers) and make exam-keys (private keys), from the repo root.
 
 #import "template.typ": *
-#let keys = load-keys(sys.inputs.at("keys", default: "false") == "true", () => { import "keys/scientific-computing.typ": keys; keys })
+#let keys = load-keys(sys.inputs.at("keys", default: "false") == "true", () => { import "keys/scientific-computing-algorithms.typ": keys; keys })
 #let solution = solution-from(keys)
 
 #show: exam.with(
-  title: "Modern Scientific Computing",
+  title: "Scientific Computing I: Algorithms",
   info: [3 hours · 100 points],
   instructions: [
     Answer all questions. This is a closed-book test; a calculator is allowed.
