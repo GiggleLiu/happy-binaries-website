@@ -62,6 +62,17 @@ const exams = [
       '<a href="https://jutho.github.io/TensorKit.jl/stable/">TensorKit.jl</a> documentation',
     ],
   },
+  {
+    title: 'Numerical Methods behind fugu',
+    pdf: '/assets/exams/fugu-numerical-methods.pdf',
+    cheat: '/assets/exams/fugu-numerical-methods-cheatsheet.pdf',
+    scope: 'Finite-element DVR, numerical linear algebra, response and many-body methods (RPA, GW, CI, coupled cluster), ODE matching and validation in an atomic-structure code.',
+    read: [
+      'Johnson, <em>Atomic Structure Theory</em>',
+      'Shavitt and Bartlett, <em>Many-Body Methods in Chemistry and Physics</em>',
+      'Trefethen and Bau, <em>Numerical Linear Algebra</em>',
+    ],
+  },
 ];
 ---
 <Base title="Grill me"
@@ -77,7 +88,7 @@ const exams = [
   <ul class="exams">
     {exams.map((e) => (
       <li>
-        <a class="title" href={e.pdf}>{e.title}</a> <span class="meta">PDF</span>
+        <a class="title" href={e.pdf}>{e.title}</a> <span class="meta">PDF{e.cheat && <> · <a href={e.cheat}>cheat sheet</a></>}</span>
         <div>{e.scope}</div>
         <div class="meta">Read: <span set:html={e.read.join(' · ')} /></div>
       </li>

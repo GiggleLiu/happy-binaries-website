@@ -50,10 +50,11 @@ serve: deploy-local
 clean:
 	rm -rf dist .astro
 
-EXAMS := neutral-atom-qc modern-amo-ii hts-theory scientific-computing-algorithms scientific-computing-engineering tensor-networks
+EXAMS := neutral-atom-qc modern-amo-ii hts-theory scientific-computing-algorithms scientific-computing-engineering tensor-networks fugu-numerical-methods
 
 exams:
 	@for e in $(EXAMS); do typst compile --root exams exams/$$e.typ public/assets/exams/$$e.pdf && echo "built $$e"; done
+	typst compile --root exams exams/fugu-numerical-methods-cheatsheet.typ public/assets/exams/fugu-numerical-methods-cheatsheet.pdf
 
 exam-keys:
 	@for e in $(EXAMS); do typst compile --root exams --input keys=true exams/$$e.typ exams/keys/$$e-key.pdf && echo "key $$e"; done
@@ -63,3 +64,4 @@ exam-figures:
 	python3 exams/fig/make_scicomp_figures.py
 	python3 exams/fig/make_tn_figures.py
 	python3 exams/fig/make_eng_figures.py
+	python3 exams/fig/make_numerics_figures.py
